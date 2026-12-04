@@ -242,8 +242,8 @@ FORMATS = {"quiz": Quiz, "feeling": Feeling}
 class Promo:
     DUR = 5.4
     PH_H, PH_W = 820, 400
-    def __init__(self, src=DEFAULT_SRC, src_start=1.8, title=("Uygulamada quiz", "hiç bitmiyor"),
-                 chips=("Sınırsız pratik, hiç bitmez", "İnternetsiz de çalışır", "Tek dokunuşla, çok kolay"),
+    def __init__(self, src=DEFAULT_SRC, src_start=1.8, title=("Günde 10 saniye,", "tek parmakla öğren"),
+                 chips=("Pratik: günde 10 saniye yeter", "Kolay: tek parmakla oyna", "İnternetsiz de çalışır"),
                  cta="Hemen indir  ·  bağlantı profilde"):
         self.title, self.chips, self.cta = title, chips, cta
         self.x, self.y = (W - self.PH_W) // 2, 380
