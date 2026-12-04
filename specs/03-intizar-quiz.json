@@ -1,0 +1,7 @@
+{"format": "quiz", "word": "intizar",
+ "options": [["İntikam", false], ["Bekleyiş", true]],
+ "meaning_title": "intizar = bekleyiş",
+ "meaning_lines": ["Gözü yolda kalmak; birini ya da", "bir şeyi sabırla beklemek."],
+ "contrast_lines": ["İntikamla hiçbir ilgisi yok,", "sadece sesi benziyor."],
+ "music_seed": 3,
+ "still_times": [0.0, 2.2, 3.6, 6.9, 10.5]}

@@ -1,0 +1,9 @@
+{"format": "feeling",
+ "hook_lines": ["Ayrılığın bıraktığı", "o derin acının", "bir adı var"],
+ "word": "hicran", "word_type": "isim",
+ "meaning_lines": ["Ayrılık; ayrılığın verdiği", "acı ve hüzün."],
+ "example": "Hicran yarası yıllar geçse de kapanmadı.",
+ "cta": "Bu kelimeyi biliyor muydun? Yoruma yaz",
+ "promo": {"title": ["Her gün bir güzel kelime", "ve hiç bitmeyen quiz"]},
+ "music_seed": 11,
+ "still_times": [0.0, 2.3, 4.0, 6.8, 10.8]}
