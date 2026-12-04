@@ -75,6 +75,49 @@ def wrap(d, text, f, maxw):
     if cur: lines.append(cur)
     return lines
 
+# ------------------------------------------------------------- app identity
+ICON_PATH = os.path.join(HERE, "..", "assets", "app-icon.png")
+_icon_cache = {}
+def app_icon(size):
+    if size not in _icon_cache:
+        ic = Image.open(ICON_PATH).convert("RGBA").resize((size, size), Image.LANCZOS)
+        m = Image.new("L", (size * 4, size * 4), 0)
+        ImageDraw.Draw(m).rounded_rectangle((0, 0, size * 4 - 1, size * 4 - 1), int(size * 4 * 0.225), fill=255)
+        m = m.resize((size, size), Image.LANCZOS)
+        out = Image.new("RGBA", (size, size), (0, 0, 0, 0)); out.paste(ic, (0, 0), m)
+        # hairline border so the icon reads as an app icon on the cream background
+        ring = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+        ImageDraw.Draw(ring).rounded_rectangle((0, 0, size - 1, size - 1), int(size * 0.225), outline=(225, 205, 190, 255), width=max(2, size // 60))
+        out.alpha_composite(ring)
+        _icon_cache[size] = out
+    return _icon_cache[size]
+
+APP_NAME = "Nuancely"
+APP_SUB = "Mobil uygulama · App Store"
+def app_bar(im, y=128, alpha=1.0):
+    """Persistent bar: icon + name + 'mobile app' + download pill. Visible from frame 0."""
+    bar = Image.new("RGBA", (W, 130), (0, 0, 0, 0)); d = ImageDraw.Draw(bar)
+    x0, x1 = 100, W - 100
+    d.rounded_rectangle((x0, 8, x1, 122), 57, fill=(255, 255, 255, 255), outline=PEACH + (255,), width=3)
+    ic = app_icon(86); bar.paste(ic, (x0 + 14, 22), ic)
+    d.text((x0 + 118, 20), APP_NAME, font=font("Bold", 42), fill=INK)
+    d.text((x0 + 118, 72), APP_SUB, font=font("Medium", 28), fill=MUTED)
+    f = font("Bold", 30); lab = "İNDİR"; tw = d.textlength(lab, font=f)
+    d.rounded_rectangle((x1 - 34 - tw - 44, 37, x1 - 34, 93), 28, fill=BROWN)
+    d.text((x1 - 34 - tw - 22, 44), lab, font=f, fill=CREAM)
+    if alpha < 1:
+        a = bar.getchannel("A").point(lambda v: int(v * alpha)); bar.putalpha(a)
+    im.paste(bar, (0, y), bar)
+
+BODY_SCALE, BODY_Y = 0.94, 115
+def with_app_bar(body_im):
+    """Shrink the body slightly and put the app bar above it."""
+    bw, bh = int(W * BODY_SCALE), int(H * BODY_SCALE)
+    canvas = Image.new("RGB", (W, H), CREAM)
+    canvas.paste(body_im.resize((bw, bh), Image.LANCZOS), ((W - bw) // 2, BODY_Y))
+    app_bar(canvas)
+    return canvas
+
 # ---------------------------------------------------------------- quiz format
 class Quiz:
     """spec: word, options [[label, correct], [label, correct]], meaning_title, meaning_lines, contrast_lines"""
@@ -241,12 +284,12 @@ FORMATS = {"quiz": Quiz, "feeling": Feeling}
 # --------------------------------------------------------------- promo outro
 class Promo:
     DUR = 5.4
-    PH_H, PH_W = 820, 400
-    def __init__(self, src=DEFAULT_SRC, src_start=1.8, title=("Günde 10 saniye,", "tek parmakla öğren"),
+    PH_H, PH_W = 620, 302
+    def __init__(self, src=DEFAULT_SRC, src_start=1.8, subtitle="Günün Kelimesi · Mobil uygulama",
                  chips=("Pratik: günde 10 saniye yeter", "Kolay: tek parmakla oyna", "İnternetsiz de çalışır"),
-                 cta="Hemen indir  ·  bağlantı profilde"):
-        self.title, self.chips, self.cta = title, chips, cta
-        self.x, self.y = (W - self.PH_W) // 2, 380
+                 cta="App Store'dan indir  ·  bağlantı profilde", title=None):
+        self.subtitle, self.chips, self.cta = subtitle, chips, cta
+        self.x, self.y = (W - self.PH_W) // 2, 640
         n = int((self.DUR + 0.5) * FPS)
         raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", str(src_start), "-i", src, "-t", f"{n / FPS:.3f}",
                               "-vf", f"fps={FPS},crop=884:1810:0:110,scale={self.PH_W}:{self.PH_H}", "-f", "rawvideo",
@@ -254,30 +297,38 @@ class Promo:
         sz = self.PH_W * self.PH_H * 3
         self.frames = [Image.frombuffer("RGB", (self.PH_W, self.PH_H), raw[i * sz:(i + 1) * sz]) for i in range(len(raw) // sz)]
         self.mask = Image.new("L", (self.PH_W, self.PH_H), 0)
-        ImageDraw.Draw(self.mask).rounded_rectangle((0, 0, self.PH_W - 1, self.PH_H - 1), 36, fill=255)
+        ImageDraw.Draw(self.mask).rounded_rectangle((0, 0, self.PH_W - 1, self.PH_H - 1), 30, fill=255)
         sh = Image.new("L", (W, H), 0)
-        ImageDraw.Draw(sh).rounded_rectangle((self.x, self.y + 16, self.x + self.PH_W, self.y + self.PH_H + 16), 36, fill=70)
-        self.shadow = sh.filter(ImageFilter.GaussianBlur(24))
+        ImageDraw.Draw(sh).rounded_rectangle((self.x, self.y + 14, self.x + self.PH_W, self.y + self.PH_H + 14), 30, fill=70)
+        self.shadow = sh.filter(ImageFilter.GaussianBlur(22))
+        ish = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(ish).rounded_rectangle((W / 2 - 115, 175, W / 2 + 115, 405), 52, fill=60)
+        self.icon_shadow = ish.filter(ImageFilter.GaussianBlur(20))
 
     def frame(self, lt):
         im = Image.new("RGB", (W, H), CREAM)
+        im.paste(Image.new("RGB", (W, H), (120, 60, 20)), (0, 0), self.icon_shadow)
         im.paste(Image.new("RGB", (W, H), (120, 60, 20)), (0, 0), self.shadow)
+        s_ = 0.85 + 0.15 * ease_back(lt / 0.4)
+        ic = app_icon(230)
+        icn = ic.resize((int(230 * s_), int(230 * s_)), Image.LANCZOS)
+        im.paste(icn, (int(W / 2 - icn.width / 2), int(280 - icn.height / 2)), icn)
         d = ImageDraw.Draw(im)
-        ctext(d, W / 2, 150, self.title[0], font("Bold", 74), INK)
-        ctext(d, W / 2, 245, self.title[1], font("Bold", 74), BROWN)
+        ctext(d, W / 2, 410, APP_NAME, font("Bold", 84), INK)
+        ctext(d, W / 2, 525, self.subtitle, font("Medium", 40), BROWN)
         im.paste(self.frames[min(len(self.frames) - 1, int(lt * FPS))], (self.x, self.y), self.mask)
         for i, label in enumerate(self.chips):
-            st = 0.35 + i * 0.35
+            st = 0.35 + i * 0.3
             if lt < st: continue
             def draw_chip(ld, lw, lh, label=label):
-                f = font("Bold", 42); tw = ld.textlength(label, font=f); x0 = (lw - tw - 150) / 2
-                ld.rounded_rectangle((x0, 0, x0 + tw + 150, 84), 42, fill=WHITE, outline=PEACH, width=4)
-                check(ld, x0 + 50, 42, 26, GREEN)
-                ld.text((x0 + 95, 14), label, font=f, fill=INK)
-            paste_scaled(im, draw_chip, ease_back((lt - st) / 0.35), W / 2, 1250 + i * 100, (900, 86))
-        if lt >= 1.7:
-            paste_scaled(im, lambda ld, lw, lh: pill(ld, lw / 2, 0, self.cta, font("Bold", 46), BROWN, CREAM, padx=50, pady=26),
-                         ease_back((lt - 1.7) / 0.4), W / 2, 1590, (1000, 120))
+                f = font("Bold", 38); tw = ld.textlength(label, font=f); x0 = (lw - tw - 136) / 2
+                ld.rounded_rectangle((x0, 0, x0 + tw + 136, 76), 38, fill=WHITE, outline=PEACH, width=4)
+                check(ld, x0 + 46, 38, 23, GREEN)
+                ld.text((x0 + 86, 13), label, font=f, fill=INK)
+            paste_scaled(im, draw_chip, ease_back((lt - st) / 0.35), W / 2, 1320 + i * 90, (900, 78))
+        if lt >= 1.5:
+            paste_scaled(im, lambda ld, lw, lh: pill(ld, lw / 2, 0, self.cta, font("Bold", 44), BROWN, CREAM, padx=48, pady=26),
+                         ease_back((lt - 1.5) / 0.4), W / 2, 1610, (1040, 120))
         return im
 
 # ------------------------------------------------------------------- render
@@ -288,12 +339,15 @@ def build(spec, out, stills=False):
     dur = t_promo + (Promo.DUR if promo else 0.6)
     LOOP, XF = 0.4, 0.3
 
+    def bframe(t):
+        return with_app_bar(body.frame(t)) if spec.get("app_bar", True) else body.frame(t)
+
     def frame(t):
         if promo is None or t < t_promo:
-            return body.frame(t)
+            return bframe(t)
         lt = t - t_promo
         if lt < XF:
-            return Image.blend(body.frame(t), promo.frame(lt), ease_out(lt / XF))
+            return Image.blend(bframe(t), promo.frame(lt), ease_out(lt / XF))
         return promo.frame(lt)
 
     if stills:
