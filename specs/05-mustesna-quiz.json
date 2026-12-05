@@ -1,0 +1,7 @@
+{"format": "quiz", "word": "müstesna",
+ "options": [["Sıradan", false], ["Eşsiz, ayrıcalıklı", true]],
+ "meaning_title": "müstesna = eşsiz",
+ "meaning_lines": ["Benzerlerinden ayrı tutulan,", "onlardan üstün olan."],
+ "contrast_lines": ["“Müstesna bir yeteneği var.”"],
+ "music_seed": 21,
+ "still_times": [0.0, 2.2, 3.6, 6.9, 10.5]}

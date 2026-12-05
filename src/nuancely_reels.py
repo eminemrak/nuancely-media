@@ -93,23 +93,45 @@ def app_icon(size):
     return _icon_cache[size]
 
 APP_NAME = "Nuancely"
-APP_SUB = "Mobil uygulama · App Store"
-def app_bar(im, y=128, alpha=1.0):
-    """Persistent bar: icon + name + 'mobile app' + download pill. Visible from frame 0."""
-    bar = Image.new("RGBA", (W, 130), (0, 0, 0, 0)); d = ImageDraw.Draw(bar)
-    x0, x1 = 100, W - 100
-    d.rounded_rectangle((x0, 8, x1, 122), 57, fill=(255, 255, 255, 255), outline=PEACH + (255,), width=3)
-    ic = app_icon(86); bar.paste(ic, (x0 + 14, 22), ic)
-    d.text((x0 + 118, 20), APP_NAME, font=font("Bold", 42), fill=INK)
-    d.text((x0 + 118, 72), APP_SUB, font=font("Medium", 28), fill=MUTED)
-    f = font("Bold", 30); lab = "İNDİR"; tw = d.textlength(lab, font=f)
-    d.rounded_rectangle((x1 - 34 - tw - 44, 37, x1 - 34, 93), 28, fill=BROWN)
-    d.text((x1 - 34 - tw - 22, 44), lab, font=f, fill=CREAM)
+APP_SUB = "Mobil uygulama · App Store'da"
+
+def _phone_glyph(d, x, y, h, col):
+    w = int(h * 0.6)
+    d.rounded_rectangle((x, y, x + w, y + h), max(3, h // 6), outline=col, width=max(2, h // 11))
+    d.line([(x + w * 0.35, y + h * 0.86), (x + w * 0.65, y + h * 0.86)], fill=col, width=max(2, h // 12))
+    return w
+
+def _download_glyph(d, cx, cy, s, col):
+    w = max(3, s // 7)
+    d.line([(cx, cy - s * 0.45), (cx, cy + s * 0.2)], fill=col, width=w)
+    d.line([(cx - s * 0.3, cy - s * 0.08), (cx, cy + s * 0.22), (cx + s * 0.3, cy - s * 0.08)], fill=col, width=w, joint="curve")
+    d.line([(cx - s * 0.4, cy + s * 0.45), (cx + s * 0.4, cy + s * 0.45)], fill=col, width=w)
+
+BAR_H = 156
+def app_bar(im, y=112, alpha=1.0):
+    """Persistent app-store-style row: big icon, name, 'mobile app · App Store', download button."""
+    bar = Image.new("RGBA", (W, BAR_H + 20), (0, 0, 0, 0)); d = ImageDraw.Draw(bar)
+    x0, x1 = 70, W - 70
+    sh = Image.new("L", bar.size, 0)
+    ImageDraw.Draw(sh).rounded_rectangle((x0, 14, x1, BAR_H + 6), 40, fill=60)
+    bar.paste(Image.new("RGBA", bar.size, (120, 60, 20, 255)), (0, 0), sh.filter(ImageFilter.GaussianBlur(8)))
+    d.rounded_rectangle((x0, 6, x1, BAR_H), 40, fill=(255, 255, 255, 255), outline=PEACH + (255,), width=3)
+    ic = app_icon(118); bar.paste(ic, (x0 + 18, 6 + (BAR_H - 6 - 118) // 2), ic)
+    tx = x0 + 156
+    d.text((tx, 28), APP_NAME, font=font("Bold", 48), fill=INK)
+    gw = _phone_glyph(d, tx + 2, 96, 34, BROWN)
+    d.text((tx + gw + 14, 92), APP_SUB, font=font("Medium", 30), fill=MUTED)
+    # download button
+    f = font("Bold", 34); lab = "İNDİR"; tw = d.textlength(lab, font=f)
+    bw = tw + 110; bx1 = x1 - 24; bx0 = bx1 - bw; by0, by1 = 48, 114
+    d.rounded_rectangle((bx0, by0, bx1, by1), 33, fill=BROWN)
+    _download_glyph(d, bx0 + 38, (by0 + by1) / 2, 30, CREAM)
+    d.text((bx0 + 66, by0 + 12), lab, font=f, fill=CREAM)
     if alpha < 1:
-        a = bar.getchannel("A").point(lambda v: int(v * alpha)); bar.putalpha(a)
+        bar.putalpha(bar.getchannel("A").point(lambda v: int(v * alpha)))
     im.paste(bar, (0, y), bar)
 
-BODY_SCALE, BODY_Y = 0.94, 115
+BODY_SCALE, BODY_Y = 0.92, 150
 def with_app_bar(body_im):
     """Shrink the body slightly and put the app bar above it."""
     bw, bh = int(W * BODY_SCALE), int(H * BODY_SCALE)
@@ -126,6 +148,7 @@ class Quiz:
         self.s = s
         self.END = s.get("quiz_end", self.END)
         self.T_CTA = s.get("cta_at", self.T_CTA)
+        self.T_PANEL = s.get("panel_at", self.T_PANEL)
 
     def ticks(self):  # audio events (time, kind)
         return [(0.0, "tick"), (1.0, "tick"), (2.0, "tick"), (self.T_REVEAL, "chime")]

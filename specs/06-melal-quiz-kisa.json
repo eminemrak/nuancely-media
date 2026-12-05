@@ -1,0 +1,9 @@
+{"format": "quiz", "word": "melal",
+ "options": [["Mutluluk", false], ["Bıkkınlık, usanç", true]],
+ "meaning_title": "melal = usanç",
+ "meaning_lines": ["Bıkkınlık, usanç; ruhu", "saran o yorgun his."],
+ "contrast_lines": [],
+ "panel_at": 3.9, "cta_at": 4.9, "quiz_end": 6.6,
+ "promo": false,
+ "music_seed": 33,
+ "still_times": [0.0, 2.0, 3.5, 5.5, 6.8]}
