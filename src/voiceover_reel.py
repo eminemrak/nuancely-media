@@ -157,7 +157,7 @@ def frame(t):
         im.paste(icn, (int(W / 2 - icn.width / 2), int(430 - icn.height / 2)), icn)
         d = ImageDraw.Draw(im)
         ctext(d, 590, "Nuancely", font("Bold", 96), INK)
-        ctext(d, 715, "Günün Kelimesi · Mobil uygulama", font("Medium", 42), BROWN)
+        ctext(d, 715, "Günlük Kelime & Quiz · Mobil uygulama", font("Medium", 42), BROWN)
         if lt > 0.4:
             paste_scaled(im, lambda ld, lw, lh: pill(ld, lw / 2, 0, "App Store'dan indir · bağlantı profilde", font("Bold", 44), BROWN, CREAM, padx=48, pady=26),
                          ease_back((lt - 0.4) / 0.4), W / 2, 900, (1040, 120))

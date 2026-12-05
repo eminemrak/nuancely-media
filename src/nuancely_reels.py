@@ -319,7 +319,7 @@ FORMATS = {"quiz": Quiz, "feeling": Feeling}
 class Promo:
     DUR = 5.4
     PH_H, PH_W = 620, 302
-    def __init__(self, src=DEFAULT_SRC, src_start=1.8, subtitle="Günün Kelimesi · Mobil uygulama",
+    def __init__(self, src=DEFAULT_SRC, src_start=1.8, subtitle="Günlük Kelime & Quiz · Mobil uygulama",
                  chips=("Pratik: günde 10 saniye yeter", "Kolay: tek parmakla oyna", "İnternetsiz de çalışır"),
                  cta="App Store'dan indir  ·  bağlantı profilde", title=None):
         self.subtitle, self.chips, self.cta = subtitle, chips, cta

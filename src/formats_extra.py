@@ -126,7 +126,7 @@ class Explainer:
         im.paste(icn, (int(W / 2 - icn.width / 2), int(430 - icn.height / 2)), icn)
         d = ImageDraw.Draw(im)
         ctext(d, 560, "Nuancely", font("Bold", 88), INK)
-        ctext(d, 675, "Günün Kelimesi · Mobil uygulama", font("Medium", 40), BROWN)
+        ctext(d, 675, "Günlük Kelime & Quiz · Mobil uygulama", font("Medium", 40), BROWN)
         items = [("Metroda, uçakta: internetsiz", 0.5), ("Tek parmakla 10 saniyelik quiz", 1.0), ("Her gün yeni bir güzel kelime", 1.5)]
         for i, (lab, st) in enumerate(items):
             if lt < st: continue

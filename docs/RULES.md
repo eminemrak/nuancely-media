@@ -16,3 +16,8 @@
 - Uygulama satiri: pratik, kolay, tek parmakla, internetsiz; "Hemen indir, baglanti profilde: @nuancely.app".
 - 5 hashtag: #<kelime> #gününkelimesi #kelimehazinesi #türkçekelimeler #türkçe
 - Uydurma istatistik yok ("bunu bilen %5" gibi).
+
+## Kampanya bağlantıları
+- Mağaza adı: "Nuancely: Günlük Kelime & Quiz" (yeni videolarda alt başlık bu).
+- App ID: 6782062262. Kampanya bağlantısı: https://apps.apple.com/app/apple-store/id6782062262?pt=<PT>&ct=<kampanya>&mt=8
+- ct değerleri: instagram_bio, ig_reklam, youtube ...
