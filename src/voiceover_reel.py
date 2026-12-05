@@ -18,6 +18,7 @@ SEGS = [(0.00, 1.37, "Metroda internet yok,"), (1.90, 3.60, "ama ben yine de kel
 # caption groups (lines shown together)
 GROUPS = [(0, 1), (2, 3), (4, 7), (8, 10), (11, 11), (12, 13)]
 DUR = 26.6
+SHOW_CAPTIONS = False  # on-screen labels already follow the voice
 
 PW, PH = 440, 902
 def load_phone():
@@ -162,7 +163,7 @@ def frame(t):
                          ease_back((lt - 0.4) / 0.4), W / 2, 900, (1040, 120))
         if lt > 0.9:
             ctext(ImageDraw.Draw(im), 1010, "Takip et · her gün yeni bir kelime", font("Medium", 40), MUTED)
-    caption(im, t)
+    if SHOW_CAPTIONS: caption(im, t)
     d = ImageDraw.Draw(im); d.rectangle((0, H - 10, int(W * t / DUR), H), fill=BROWN)
     return im
 
