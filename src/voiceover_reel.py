@@ -10,7 +10,7 @@ from nuancely_reels import (W, H, FPS, font, pill, paste_scaled, check, cross, e
 from formats_extra import signal_bars, plane, ctext, _shadowed
 
 # speech segments measured with silencedetect on the voiceover
-SEGS = [(0.00, 1.37, "Metroda internet yok,"), (1.90, 3.60, "ama ben yine kelime öğreniyorum."),
+SEGS = [(0.00, 1.37, "Metroda internet yok,"), (1.90, 3.60, "ama ben yine de kelime öğreniyorum."),
         (4.27, 5.92, "Nuancely diye bir uygulama;"), (6.55, 9.67, "her gün bir güzel kelime veriyor ve internetsiz de çalışıyor."),
         (10.32, 10.87, "Bir soru,"), (11.23, 11.66, "iki şık."), (12.31, 13.03, "Tek parmakla,"), (13.32, 13.83, "on saniyede."),
         (14.65, 15.67, "Mesela “intizar”…"), (16.37, 17.11, "intikam değil,"), (17.60, 18.56, "bekleyiş demek!"),
