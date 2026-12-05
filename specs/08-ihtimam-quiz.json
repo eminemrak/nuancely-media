@@ -1,0 +1,6 @@
+{"format": "quiz", "word": "ihtimam",
+ "options": [["Özen, itina", true], ["Olasılık", false]],
+ "meaning_title": "ihtimam = özen",
+ "meaning_lines": ["Bir işe gösterilen özen, itina.", "Olasılık ise “ihtimal”dir."],
+ "contrast_lines": ["“Çiçeklerine ihtimamla bakar.”"],
+ "music_seed": 52, "still_times": [0.0, 2.0, 3.6, 6.9, 10.5]}

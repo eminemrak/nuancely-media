@@ -1,0 +1,7 @@
+{"format": "quiz", "word": "hasbelkader",
+ "options": [["Zar zor", false], ["Tesadüfen", true]],
+ "meaning_title": "hasbelkader = tesadüfen",
+ "meaning_lines": ["Kader gereği, rastlantı sonucu.", "“Zar zor” anlamına gelmez."],
+ "contrast_lines": ["“Hasbelkader aynı trene bindik.”"],
+ "panel_at": 3.9, "cta_at": 4.9, "quiz_end": 6.8, "promo": false,
+ "music_seed": 41, "still_times": [0.0, 2.0, 3.5, 5.5, 7.0]}

@@ -218,7 +218,9 @@ class Quiz:
             top = int(H - (H - 745) * q)
             d.rounded_rectangle((40, top, W - 40, H + 60), 60, fill=BROWN)
             x, y = 120, top + 80
-            d.text((x, y), s["meaning_title"], font=font("Bold", 74), fill=CREAM); y += 130
+            tsz = 74
+            while d.textlength(s["meaning_title"], font=font("Bold", tsz)) > W - 260: tsz -= 4
+            d.text((x, y + (74 - tsz) * 0.6), s["meaning_title"], font=font("Bold", tsz), fill=CREAM); y += 130
             for line in s["meaning_lines"]:
                 d.text((x, y), line, font=font("Medium", 48), fill=CREAM); y += 66
             y += 30
@@ -409,12 +411,12 @@ def build(spec, out, stills=False):
     terms = []
     for at, kind in body.ticks():
         if kind == "tick":
-            terms.append(f"0.5*sin(2*PI*1400*(t-{at}))*exp(-60*(t-{at}))*gte(t,{at})")
+            terms.append(f"0.5*sin(2*PI*1400*(t-{at}))*exp(-60*abs(t-{at}))*gte(t,{at})")
         elif kind == "key":
-            terms.append(f"0.25*sin(2*PI*2200*(t-{at}))*exp(-120*(t-{at}))*gte(t,{at})")
+            terms.append(f"0.25*sin(2*PI*2200*(t-{at}))*exp(-120*abs(t-{at}))*gte(t,{at})")
         elif kind == "chime":
-            terms.append(f"0.35*sin(2*PI*880*(t-{at}))*exp(-6*(t-{at}))*gte(t,{at})")
-            terms.append(f"0.3*sin(2*PI*1320*(t-{at + 0.12}))*exp(-6*(t-{at + 0.12}))*gte(t,{at + 0.12})")
+            terms.append(f"0.35*sin(2*PI*880*(t-{at}))*exp(-6*abs(t-{at}))*gte(t,{at})")
+            terms.append(f"0.3*sin(2*PI*1320*(t-{at + 0.12}))*exp(-6*abs(t-{at + 0.12}))*gte(t,{at + 0.12})")
     sfx = "aevalsrc='" + "+".join(terms) + f"':s=44100:d={dur}"
     tmpa = out + ".a.tmp.mp4"
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", tmpv, "-i", music, "-f", "lavfi", "-i", sfx,

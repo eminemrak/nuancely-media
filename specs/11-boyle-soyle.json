@@ -1,0 +1,7 @@
+{"format": "upgrade", "promo": false, "music_seed": 85,
+ "title": "Daha etkili konuş",
+ "pairs": [["Çok özendim", "Gıpta ettim", "Kötü niyet olmadan imrenmek"],
+           ["Tesadüfen karşılaştık", "Hasbelkader karşılaştık", "Kader gereği, rastlantıyla"],
+           ["Benzersiz bir insan", "Müstesna bir insan", "Benzerlerinden üstün, eşsiz"],
+           ["Çok sıkıldım", "İçimi melal kapladı", "Melal: bıkkınlık, usanç"]],
+ "still_times": [0.0, 1.5, 3.6, 8.9, 11.0]}
