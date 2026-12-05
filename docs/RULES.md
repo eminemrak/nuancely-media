@@ -19,5 +19,6 @@
 
 ## Kampanya bağlantıları
 - Mağaza adı: "Nuancely: Günlük Kelime & Quiz" (yeni videolarda alt başlık bu).
-- App ID: 6782062262. Kampanya bağlantısı: https://apps.apple.com/app/apple-store/id6782062262?pt=<PT>&ct=<kampanya>&mt=8
+- App ID: 6782062262. Kampanya bağlantısı: https://apps.apple.com/app/apple-store/id6782062262?pt=126169201&ct=<kampanya>&mt=8
 - ct değerleri: instagram_bio, ig_reklam, youtube ...
+- instagram_bio: https://apps.apple.com/app/apple-store/id6782062262?pt=126169201&ct=instagram_bio&mt=8
