@@ -132,12 +132,15 @@ def app_bar(im, y=112, alpha=1.0):
     im.paste(bar, (0, y), bar)
 
 BODY_SCALE, BODY_Y = 0.92, 150
-def with_app_bar(body_im):
-    """Shrink the body slightly and put the app bar above it."""
+BAR_IN = 1.5  # clean hook first; the app bar slides in once the viewer is hooked
+def with_app_bar(body_im, t=99.0, bar_in=BAR_IN):
+    """Shrink the body slightly and put the app bar above it (slides in at bar_in)."""
     bw, bh = int(W * BODY_SCALE), int(H * BODY_SCALE)
     canvas = Image.new("RGB", (W, H), CREAM)
     canvas.paste(body_im.resize((bw, bh), Image.LANCZOS), ((W - bw) // 2, BODY_Y))
-    app_bar(canvas)
+    q = ease_out((t - bar_in) / 0.4)
+    if q > 0:
+        app_bar(canvas, y=int(112 - 60 * (1 - q)), alpha=q)
     return canvas
 
 # ---------------------------------------------------------------- quiz format
@@ -181,6 +184,12 @@ class Quiz:
             d.text((cx - (bb[2] - bb[0]) / 2 - bb[0], cy - (bb[3] - bb[1]) / 2 - bb[1]), str(n), font=fnum, fill=INK)
         else:
             check(d, cx, cy, max(1, int(r * ease_back((t - self.T_REVEAL) / 0.3))), GREEN)
+        cp = s.get("comment_prompt", "A mı, B mi? Yoruma yaz")
+        if cp and 0.5 <= t < self.T_REVEAL:
+            q = ease_back((t - 0.5) / 0.35) * (1 + 0.03 * math.sin(t * 9))
+            paste_scaled(im, lambda ld, lw, lh: pill(ld, lw / 2, 0, cp, font("Bold", 40), PEACH, BROWN, padx=36, pady=16),
+                         q, W / 2, 1085, (900, 90))
+            d = ImageDraw.Draw(im)
         X0, X1, CH = 110, 970, 170
         for i, ((label, correct), y) in enumerate(zip(s["options"], [1160, 1370])):
             letter = "AB"[i]
@@ -219,11 +228,11 @@ class Quiz:
             y += 36
             if t >= self.T_CTA:
                 c = ease_back((t - self.T_CTA) / 0.35)
-                cta = s.get("cta", "Kaç saniyede bildin? Yoruma yaz")
-                paste_scaled(im, lambda ld, lw, lh: pill(ld, lw / 2, 0, cta, font("Bold", 44), CREAM, BROWN, padx=44, pady=24),
-                             c, W / 2, y + 50, (1000, 110))
+                cta = s.get("cta", "Takip et · her gün yeni bir kelime quizi")
+                paste_scaled(im, lambda ld, lw, lh: pill(ld, lw / 2, 0, cta, font("Bold", 40), CREAM, BROWN, padx=40, pady=24),
+                             c, W / 2, y + 50, (1040, 110))
                 d = ImageDraw.Draw(im)
-                ctext(d, W / 2, y + 150, "Her gün bir kelime  ·  @nuancely.app", font("Medium", 38), PEACH)
+                ctext(d, W / 2, y + 150, "@nuancely.app", font("Bold", 40), PEACH)
         return im
 
 # ------------------------------------------------------------- feeling format
@@ -363,7 +372,7 @@ def build(spec, out, stills=False):
     LOOP, XF = 0.4, 0.3
 
     def bframe(t):
-        return with_app_bar(body.frame(t)) if spec.get("app_bar", True) else body.frame(t)
+        return with_app_bar(body.frame(t), t, spec.get("bar_in", BAR_IN)) if spec.get("app_bar", True) else body.frame(t)
 
     def frame(t):
         if promo is None or t < t_promo:
