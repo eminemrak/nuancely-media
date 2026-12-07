@@ -1,0 +1,6 @@
+{"format": "quiz", "word": "empati",
+ "options": [["Birini sevimli bulmak", false], ["Kendini onun yerine koymak", true]],
+ "meaning_title": "empati = duygudaşlık",
+ "meaning_lines": ["Kendini başkasının yerine koyup", "olaya onun gözünden bakmak."],
+ "contrast_lines": ["Birini sevimli bulmak ise", "“sempati”dir."],
+ "music_seed": 103, "still_times": [0.0, 2.0, 3.6, 6.9, 10.5]}

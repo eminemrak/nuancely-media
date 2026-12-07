@@ -1,0 +1,8 @@
+{"format": "upgrade", "promo": false, "music_seed": 97,
+ "badge": "BÖYLE DEĞİL, BÖYLE SÖYLE · BÖLÜM 2",
+ "title": "Daha etkili konuş",
+ "pairs": [["Gözüm yollarda", "İntizarındayım", "İntizar: bekleyiş, gözü yolda olmak"],
+           ["Faydalandım", "İstifade ettim", "İstifade: yararlanma"],
+           ["Özenle baktı", "İhtimamla baktı", "İhtimam: özen, itina"],
+           ["İç açıcı bir manzara", "Ferahfeza bir manzara", "Ferahfeza: ferahlık veren"]],
+ "still_times": [0.0, 1.5, 3.6, 8.9, 11.0]}
