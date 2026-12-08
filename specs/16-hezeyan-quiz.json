@@ -1,0 +1,6 @@
+{"format": "quiz", "word": "hezeyan",
+ "options": [["Heyecan, coşku", false], ["Saçmalama, sayıklama", true]],
+ "meaning_title": "hezeyan = saçmalama",
+ "meaning_lines": ["Akla aykırı, saçma sapan sözler;", "ateşli hastanın sayıklaması."],
+ "contrast_lines": ["“Heyecan” ile sesi benziyor", "ama hiçbir ilgisi yok."],
+ "music_seed": 121, "still_times": [0.0, 2.0, 3.6, 6.9]}

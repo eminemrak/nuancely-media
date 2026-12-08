@@ -1,0 +1,6 @@
+{"format": "quiz", "word": "tekzip",
+ "options": [["Tekrar etmek", false], ["Yalanlamak", true]],
+ "meaning_title": "tekzip = yalanlamak",
+ "meaning_lines": ["Bir haberin ya da sözün", "doğru olmadığını açıklamak."],
+ "contrast_lines": ["“Bakanlık haberi tekzip etti.”", "Tekrarla ilgisi yok."],
+ "music_seed": 131, "still_times": [0.0, 2.0, 3.6, 6.9]}
