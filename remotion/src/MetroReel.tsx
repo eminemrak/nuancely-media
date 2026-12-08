@@ -9,7 +9,7 @@ const fontCss = `
 @font-face{font-family:P;font-weight:500;src:url(${staticFile('Poppins-Medium.ttf')})}
 @font-face{font-family:P;font-weight:700;src:url(${staticFile('Poppins-Bold.ttf')})}`;
 
-export const CLIP = 240, SCREEN = 165, PROMO = 162;
+export const CLIP = 180, SCREEN = 165, PROMO = 162;
 export const METRO_TOTAL = CLIP + SCREEN + PROMO - 10;
 export const TAP_AT = CLIP + 70; // frame of the tap in the screen scene
 
@@ -93,8 +93,8 @@ export const MetroReel: React.FC = () => {
         <AbsoluteFill style={{transform: `scale(${interpolate(f, [CLIP - 20, CLIP], [1, 1.5], {extrapolateLeft: 'clamp'})})`}}>
           <OffthreadVideo src={staticFile('metro.mp4')} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
         </AbsoluteFill>
-        <Caption text="Metroda internet yok, sıkıldın mı?" from={0} to={110} />
-        <Caption text="Tek parmakla 10 saniyelik kelime pratiği" from={120} to={CLIP} />
+        <Caption text="Metroda internet yok, sıkıldın mı?" from={0} to={68} />
+        <Caption text="Tek parmakla 10 saniyelik kelime pratiği" from={70} to={CLIP} />
       </Sequence>
       <Sequence from={CLIP} durationInFrames={SCREEN}><Screen /></Sequence>
       <Sequence from={CLIP + SCREEN - 10}>
