@@ -1,0 +1,6 @@
+{"format": "quiz", "word": "tahayyül",
+ "options": [["Katlanmak", false], ["Hayal etmek", true]],
+ "meaning_title": "tahayyül = hayal etmek",
+ "meaning_lines": ["Bir şeyi zihinde canlandırmak,", "gözünün önüne getirmek."],
+ "contrast_lines": ["Katlanmak anlamındaki kelime", "“tahammül”dür."],
+ "music_seed": 151, "still_times": [0.0, 2.0, 3.6, 6.9]}
