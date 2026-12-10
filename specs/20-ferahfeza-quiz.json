@@ -1,0 +1,6 @@
+{"format": "quiz", "word": "ferahfeza",
+ "options": [["Kasvetli, sıkıcı", false], ["Ferahlık veren", true]],
+ "meaning_title": "ferahfeza = ferahlık veren",
+ "meaning_lines": ["Gönle ferahlık veren,", "içi açan güzellik."],
+ "contrast_lines": ["İç karartan, sıkıcı anlamındaki", "kelime ise “kasvetli”dir."],
+ "music_seed": 161, "still_times": [0.0, 2.0, 3.6, 6.9]}
