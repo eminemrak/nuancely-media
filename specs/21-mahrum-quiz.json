@@ -1,0 +1,6 @@
+{"format": "quiz", "word": "mahrum",
+ "options": [["Mahkûm olmak", false], ["Yoksun kalmak", true]],
+ "meaning_title": "mahrum = yoksun",
+ "meaning_lines": ["Bir şeyden yoksun kalmış,", "ona sahip olamamış."],
+ "contrast_lines": ["Hüküm giymiş kişiye ise", "“mahkûm” denir."],
+ "music_seed": 171, "still_times": [0.0, 2.0, 3.6, 6.9]}
