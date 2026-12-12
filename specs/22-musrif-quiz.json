@@ -1,0 +1,9 @@
+{"format": "quiz", "word": "müsrif",
+ "badge": "BİLDİĞİNİ SANIYOR MUSUN?",
+ "question": "sence ne demek?",
+ "comment_at": 0.15,
+ "options": [["Cimri", false], ["Savurgan", true]],
+ "meaning_title": "müsrif = savurgan",
+ "meaning_lines": ["Parayı ve kaynakları gereğinden", "fazla harcayan kişi."],
+ "contrast_lines": ["Tam tersi olan kişiye", "“cimri” denir."],
+ "music_seed": 181, "still_times": [0.0, 2.0, 3.6, 6.9]}

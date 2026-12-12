@@ -185,8 +185,9 @@ class Quiz:
         else:
             check(d, cx, cy, max(1, int(r * ease_back((t - self.T_REVEAL) / 0.3))), GREEN)
         cp = s.get("comment_prompt", "A mı, B mi? Yoruma yaz")
-        if cp and 0.5 <= t < self.T_REVEAL:
-            q = ease_back((t - 0.5) / 0.35) * (1 + 0.03 * math.sin(t * 9))
+        ca = s.get("comment_at", 0.5)
+        if cp and ca <= t < self.T_REVEAL:
+            q = ease_back((t - ca) / 0.35) * (1 + 0.03 * math.sin(t * 9))
             paste_scaled(im, lambda ld, lw, lh: pill(ld, lw / 2, 0, cp, font("Bold", 40), PEACH, BROWN, padx=36, pady=16),
                          q, W / 2, 1085, (900, 90))
             d = ImageDraw.Draw(im)
