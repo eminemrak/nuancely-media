@@ -1,0 +1,7 @@
+{"format": "quiz", "word": "muğlak",
+ "badge": "BİLDİĞİNİ SANIYOR MUSUN?", "question": "sence ne demek?", "comment_at": 0.15,
+ "options": [["Net, açık", false], ["Belirsiz, anlaşılmaz", true]],
+ "meaning_title": "muğlak = belirsiz",
+ "meaning_lines": ["Anlamı açık olmayan,", "birden fazla yoruma açık."],
+ "contrast_lines": ["Tam tersi için “net” ya da", "“açık” denir."],
+ "music_seed": 201, "still_times": [0.0, 2.0, 3.6, 6.9]}

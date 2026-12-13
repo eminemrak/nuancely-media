@@ -1,0 +1,7 @@
+{"format": "quiz", "word": "teessüf",
+ "badge": "BİLDİĞİNİ SANIYOR MUSUN?", "question": "sence ne demek?", "comment_at": 0.15,
+ "options": [["Tesadüf", false], ["Üzüntü", true]],
+ "meaning_title": "teessüf = üzüntü",
+ "meaning_lines": ["Olan bir şey için duyulan", "üzüntü ve hayıflanma."],
+ "contrast_lines": ["Rastlantıya ise", "“tesadüf” denir."],
+ "music_seed": 211, "still_times": [0.0, 2.0, 3.6, 6.9]}

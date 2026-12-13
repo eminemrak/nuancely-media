@@ -1,0 +1,7 @@
+{"format": "quiz", "word": "ziyan",
+ "badge": "BİLDİĞİNİ SANIYOR MUSUN?", "question": "sence ne demek?", "comment_at": 0.15,
+ "options": [["Ziyafet vermek", false], ["Zarar, kayıp", true]],
+ "meaning_title": "ziyan = zarar, kayıp",
+ "meaning_lines": ["Bir şeyin boşa gitmesi,", "zarar görmesi, kaybolması."],
+ "contrast_lines": ["Büyük sofraya, şölene ise", "“ziyafet” denir."],
+ "music_seed": 191, "still_times": [0.0, 2.0, 3.6, 6.9]}
