@@ -1,0 +1,7 @@
+{"format": "quiz", "word": "fütur",
+ "badge": "BİLDİĞİNİ SANIYOR MUSUN?", "question": "sence ne demek?", "comment_at": 0.15,
+ "options": [["Gelecek", false], ["İsteksizlik", true]],
+ "meaning_title": "fütur = isteksizlik",
+ "meaning_lines": ["Bir işe karşı duyulan", "isteksizlik, gevşeklik."],
+ "contrast_lines": ["Gelecek anlamındaki kelime", "ise “istikbal”dir."],
+ "music_seed": 231, "still_times": [0.0, 2.0, 3.6, 6.9]}

@@ -1,0 +1,7 @@
+{"format": "quiz", "word": "mazur",
+ "badge": "BİLDİĞİNİ SANIYOR MUSUN?", "question": "sence ne demek?", "comment_at": 0.15,
+ "options": [["Mağdur olmuş", false], ["Hoş görülmüş", true]],
+ "meaning_title": "mazur = hoş görülmüş",
+ "meaning_lines": ["Kusuru bağışlanan, özrü", "kabul edilen kişi."],
+ "contrast_lines": ["Haksızlığa uğrayana ise", "“mağdur” denir."],
+ "music_seed": 221, "still_times": [0.0, 2.0, 3.6, 6.9]}

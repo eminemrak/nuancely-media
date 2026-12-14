@@ -1,0 +1,7 @@
+{"format": "quiz", "word": "sükût",
+ "badge": "BİLDİĞİNİ SANIYOR MUSUN?", "question": "sence ne demek?", "comment_at": 0.15,
+ "options": [["Düşmek", false], ["Sessizlik", true]],
+ "meaning_title": "sükût = sessizlik",
+ "meaning_lines": ["Konuşmayıp susmak;", "sesin tamamen kesilmesi."],
+ "contrast_lines": ["Düşmek anlamındaki kelime", "ise “sukut”tur."],
+ "music_seed": 251, "still_times": [0.0, 2.0, 3.6, 6.9]}

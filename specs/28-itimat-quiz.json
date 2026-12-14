@@ -1,0 +1,7 @@
+{"format": "quiz", "word": "itimat",
+ "badge": "BİLDİĞİNİ SANIYOR MUSUN?", "question": "sence ne demek?", "comment_at": 0.15,
+ "options": [["İtiraz", false], ["Güven", true]],
+ "meaning_title": "itimat = güven",
+ "meaning_lines": ["Birine ya da bir şeye", "duyulan güven, inanç."],
+ "contrast_lines": ["Karşı çıkmak anlamındaki", "kelime “itiraz”dır."],
+ "music_seed": 241, "still_times": [0.0, 2.0, 3.6, 6.9]}
