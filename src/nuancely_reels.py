@@ -149,17 +149,19 @@ class Quiz:
     T_REVEAL, T_PANEL, T_CTA, END = 3.3, 4.4, 6.4, 7.6
     def __init__(self, s):
         self.s = s
-        self.END = s.get("quiz_end", self.END)
-        self.T_CTA = s.get("cta_at", self.T_CTA)
-        self.T_PANEL = s.get("panel_at", self.T_PANEL)
+        self.count = s.get("count", 3)
+        self.T_REVEAL = s.get("reveal_at", self.count + 0.3)
+        self.T_PANEL = s.get("panel_at", self.T_REVEAL + 1.1)
+        self.T_CTA = s.get("cta_at", self.T_PANEL + 2.0)
+        self.END = s.get("quiz_end", self.T_CTA + 1.2)
 
     def ticks(self):  # audio events (time, kind)
-        return [(0.0, "tick"), (1.0, "tick"), (2.0, "tick"), (self.T_REVEAL, "chime")]
+        return [(float(i), "tick") for i in range(self.count)] + [(self.T_REVEAL, "chime")]
 
     def frame(self, t):
         s = self.s
         im = Image.new("RGB", (W, H), CREAM); d = ImageDraw.Draw(im)
-        pill(d, W / 2, 170, s.get("badge", "3 SANİYEN VAR"), font("Bold", 36), BROWN, CREAM)
+        pill(d, W / 2, 170, s.get("badge", f"{self.count} SANİYEN VAR"), font("Bold", 36), BROWN, CREAM)
         word = s["word"]
         def draw_word(ld, lw, lh):
             size = 200
@@ -178,7 +180,7 @@ class Quiz:
             end = -90 + 360 * (1 - p)
             if end > -89.5:
                 d.arc((cx - r, cy - r, cx + r, cy + r), -90, end, fill=BROWN, width=18)
-            n = max(1, 3 - int(t)); frac = t - int(t)
+            n = max(1, self.count - int(t)); frac = t - int(t)
             fnum = font("Bold", int(130 * (1.0 + 0.25 * (1 - ease_out(frac / 0.25)))))
             bb = d.textbbox((0, 0), str(n), font=fnum)
             d.text((cx - (bb[2] - bb[0]) / 2 - bb[0], cy - (bb[3] - bb[1]) / 2 - bb[1]), str(n), font=fnum, fill=INK)
@@ -186,7 +188,13 @@ class Quiz:
             check(d, cx, cy, max(1, int(r * ease_back((t - self.T_REVEAL) / 0.3))), GREEN)
         cp = s.get("comment_prompt", "A mı, B mi? Yoruma yaz")
         ca = s.get("comment_at", 0.5)
-        if cp and ca <= t < self.T_REVEAL:
+        hint = s.get("hint"); hint_at = s.get("hint_at", 3.0)
+        if hint and hint_at <= t < self.T_REVEAL:
+            q = ease_back((t - hint_at) / 0.35)
+            paste_scaled(im, lambda ld, lw, lh: pill(ld, lw / 2, 0, hint, font("Bold", 40), BROWN, CREAM, padx=36, pady=16),
+                         q, W / 2, 1085, (980, 90))
+            d = ImageDraw.Draw(im)
+        if cp and ca <= t < (hint_at if hint else self.T_REVEAL):
             q = ease_back((t - ca) / 0.35) * (1 + 0.03 * math.sin(t * 9))
             paste_scaled(im, lambda ld, lw, lh: pill(ld, lw / 2, 0, cp, font("Bold", 40), PEACH, BROWN, padx=36, pady=16),
                          q, W / 2, 1085, (900, 90))
@@ -229,6 +237,16 @@ class Quiz:
             for line in s["contrast_lines"]:
                 d.text((x, y), line, font=font("Bold", 48), fill=PEACH); y += 64
             y += 36
+            if s.get("example"):
+                ex_at = s.get("example_at", self.T_PANEL + 0.9)
+                fe = font("Italic", 46)
+                ex = wrap(d, "“" + s["example"] + "”", fe, W - 260)
+                if t >= ex_at:
+                    qe = ease_out((t - ex_at) / 0.4)
+                    yy = y
+                    for line in ex:
+                        d.text((x, yy + int(20 * (1 - qe))), line, font=fe, fill=mix(BROWN, CREAM, qe)); yy += 62
+                y += 62 * len(ex) + 30
             if t >= self.T_CTA:
                 c = ease_back((t - self.T_CTA) / 0.35)
                 cta = s.get("cta", "Takip et · her gün yeni bir kelime quizi")
