@@ -1,0 +1,10 @@
+{"format": "chain", "cut": 5.0,
+ "q1": {"word": "lakayt", "badge": "BİLDİĞİNİ SANIYOR MUSUN?", "question": "sence ne demek?", "comment_at": 0.15,
+  "options": [["Takma ad", false], ["İlgisiz, umursamaz", true]],
+  "tease": "Peki ya sıradaki kelime?"},
+ "q2": {"word": "ihtiras", "badge": "SIRADAKİ SORU", "question": "sence ne demek?", "comment_at": 0.15,
+  "options": [["İhtiyaç", false], ["Aşırı hırs", true]],
+  "meaning_title": "ihtiras = aşırı hırs",
+  "meaning_lines": ["Bir şeye ulaşmak için", "duyulan çok güçlü arzu."],
+  "contrast_lines": ["Gereken şeye ise", "“ihtiyaç” denir."]},
+ "music_seed": 271, "still_times": [0.3, 3.8, 5.2, 8.5, 12.0]}

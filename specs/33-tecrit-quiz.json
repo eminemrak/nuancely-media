@@ -1,0 +1,7 @@
+{"format": "quiz", "word": "tecrit",
+ "badge": "BİLDİĞİNİ SANIYOR MUSUN?", "question": "sence ne demek?", "comment_at": 0.15,
+ "options": [["Tecrübe", false], ["Yalnız bırakma", true]],
+ "meaning_title": "tecrit = yalnız bırakma",
+ "meaning_lines": ["Birini ya da bir şeyi çevresinden", "ayırıp yalıtmak."],
+ "contrast_lines": ["Yaşayarak edinilen bilgiye ise", "“tecrübe” denir."],
+ "music_seed": 291, "still_times": [0.0, 2.0, 3.6, 6.9]}

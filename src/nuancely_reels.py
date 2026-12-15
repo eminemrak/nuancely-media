@@ -222,6 +222,11 @@ class Quiz:
             while d.textlength(label, font=font("Bold", size)) > X1 - X0 - 210: size -= 4
             fo = font("Bold", size); bb = d.textbbox((0, 0), label, font=fo)
             d.text((X0 + 175 + dx, ccy - (bb[3] - bb[1]) / 2 - bb[1]), label, font=fo, fill=INK)
+        if s.get("tease") and t >= self.T_REVEAL + 0.35:
+            q = ease_back((t - self.T_REVEAL - 0.35) / 0.35)
+            paste_scaled(im, lambda ld, lw, lh: pill(ld, lw / 2, 0, s["tease"], font("Bold", 46), BROWN, CREAM, padx=44, pady=24),
+                         q, W / 2, 1660, (1000, 110))
+            d = ImageDraw.Draw(im)
         if t >= self.T_PANEL:
             q = ease_out((t - self.T_PANEL) / 0.45)
             top = int(H - (H - 745) * q)
@@ -332,7 +337,23 @@ class Feeling:
                          c, W / 2, 1590, (1040, 110))
         return im
 
-FORMATS = {"quiz": Quiz, "feeling": Feeling}
+class Chain:
+    """Two quizzes back to back: q1 ends right after its reveal (no explanation), q2 plays in full.
+    spec: q1, q2 (quiz specs), cut (seconds into q1 where q2 starts)"""
+    def __init__(self, s):
+        self.s = s
+        q1 = dict(s["q1"]); q1.update({"panel_at": 999, "cta_at": 999, "quiz_end": 999})
+        self.q1, self.q2 = Quiz(q1), Quiz(s["q2"])
+        self.cut = s.get("cut", self.q1.T_REVEAL + 1.6)
+        self.END = self.cut + self.q2.END
+
+    def ticks(self):
+        return [t for t in self.q1.ticks() if t[0] < self.cut] + [(t + self.cut, k) for t, k in self.q2.ticks()]
+
+    def frame(self, t):
+        return self.q1.frame(t) if t < self.cut else self.q2.frame(t - self.cut)
+
+FORMATS = {"quiz": Quiz, "feeling": Feeling, "chain": Chain}
 
 # --------------------------------------------------------------- promo outro
 class Promo:

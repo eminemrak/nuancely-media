@@ -1,0 +1,7 @@
+{"format": "quiz", "word": "muhakkak",
+ "badge": "BİLDİĞİNİ SANIYOR MUSUN?", "question": "sence ne demek?", "comment_at": 0.15,
+ "options": [["Belki", false], ["Kesinlikle", true]],
+ "meaning_title": "muhakkak = kesinlikle",
+ "meaning_lines": ["Hiç şüphesiz, kesin olarak;", "mutlaka."],
+ "contrast_lines": ["“Belki” ise olasılık", "bildiren bir sözcüktür."],
+ "music_seed": 261, "still_times": [0.0, 2.0, 3.6, 6.9]}
