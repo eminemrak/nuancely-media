@@ -1,0 +1,10 @@
+{"format": "chain", "cut": 5.0,
+ "q1": {"word": "metanet", "badge": "BİLDİĞİNİ SANIYOR MUSUN?", "question": "sence ne demek?", "comment_at": 0.15,
+  "options": [["Metal parça", false], ["Sarsılmaz dayanıklılık", true]],
+  "tease": "Peki ya sıradaki kelime?"},
+ "q2": {"word": "tefekkür", "badge": "SIRADAKİ SORU", "question": "sence ne demek?", "comment_at": 0.15,
+  "options": [["Teşekkür", false], ["Derin düşünme", true]],
+  "meaning_title": "tefekkür = derin düşünme",
+  "meaning_lines": ["Bir konuyu uzun uzun", "düşünüp taşınmak."],
+  "contrast_lines": ["Minnet göstermeye ise", "“teşekkür” denir."]},
+ "music_seed": 311, "still_times": [0.3, 3.8, 5.2, 8.5, 12.0]}

@@ -1,0 +1,9 @@
+{"format": "quiz", "word": "mukayese",
+ "badge": "BİLDİĞİNİ SANIYOR MUSUN?", "question": "sence ne demek?", "comment_at": 0.15,
+ "count": 5, "hint": "İpucu: iki şeye yan yana bakmak", "hint_at": 3.0,
+ "options": [["Muayene", false], ["Karşılaştırma", true]],
+ "meaning_title": "mukayese = karşılaştırma",
+ "meaning_lines": ["İki şeyi birbiriyle", "ölçüp kıyaslamak."],
+ "contrast_lines": ["Doktor kontrolüne ise", "“muayene” denir."],
+ "example": "Fiyatları mukayese edip karar verdim.", "example_at": 7.3, "cta_at": 8.4, "quiz_end": 9.6,
+ "music_seed": 301, "still_times": [0.0, 2.0, 3.6, 5.6, 7.0, 8.0, 9.0]}
