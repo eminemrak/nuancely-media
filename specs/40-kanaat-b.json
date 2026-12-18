@@ -1,0 +1,9 @@
+{"format": "quiz", "word": "kanaat",
+ "badge": "BİLDİĞİNİ SANIYOR MUSUN?", "question": "sence ne demek?", "comment_at": 0.15,
+ "count": 5, "hint": "İpucu: “bence” diyenin söylediği", "hint_at": 3.0,
+ "options": [["Kanat", false], ["Düşünce, görüş", true]],
+ "meaning_title": "kanaat = düşünce, görüş",
+ "meaning_lines": ["Bir konuda varılan", "kişisel yargı."],
+ "contrast_lines": ["Kuşun uçma organına ise", "“kanat” denir."],
+ "example": "Bu konudaki kanaatim değişmedi.", "example_at": 7.3, "cta_at": 8.4, "quiz_end": 9.6,
+ "music_seed": 361, "still_times": [0.0, 2.0, 3.6, 5.6, 7.0, 8.0, 9.0]}
