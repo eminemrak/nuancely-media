@@ -1,0 +1,10 @@
+{"format": "chain", "cut": 5.0,
+ "q1": {"word": "nafile", "badge": "BİLDİĞİNİ SANIYOR MUSUN?", "question": "sence ne demek?", "comment_at": 0.15,
+  "options": [["Nefis", false], ["Boşuna, faydasız", true]],
+  "tease": "Peki ya sıradaki kelime?"},
+ "q2": {"word": "mütevazı", "badge": "SIRADAKİ SORU", "question": "sence ne demek?", "comment_at": 0.15,
+  "options": [["Mutlu", false], ["Alçakgönüllü", true]],
+  "meaning_title": "mütevazı = alçakgönüllü",
+  "meaning_lines": ["Gösterişten uzak duran,", "kendini büyütmeyen."],
+  "contrast_lines": ["Keyifli olana ise", "“mutlu” denir."]},
+ "music_seed": 341, "still_times": [0.3, 3.8, 5.2, 8.5, 12.0]}

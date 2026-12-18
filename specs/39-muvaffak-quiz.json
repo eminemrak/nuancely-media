@@ -1,0 +1,7 @@
+{"format": "quiz", "word": "muvaffak",
+ "badge": "BİLDİĞİNİ SANIYOR MUSUN?", "question": "sence ne demek?", "comment_at": 0.15,
+ "options": [["Onay veren", false], ["Başarılı olan", true]],
+ "meaning_title": "muvaffak = başarılı",
+ "meaning_lines": ["Bir işi başarıyla", "sonuçlandıran."],
+ "contrast_lines": ["Onay vermeye ise", "“muvafakat” denir."],
+ "music_seed": 351, "still_times": [0.0, 2.0, 3.6, 6.9]}
