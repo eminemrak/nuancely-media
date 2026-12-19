@@ -1,0 +1,9 @@
+{"format": "quiz", "word": "müsamaha",
+ "badge": "BİLDİĞİNİ SANIYOR MUSUN?", "question": "sence ne demek?", "comment_at": 0.15,
+ "count": 5, "hint": "İpucu: hatayı görüp üstüne gitmemek", "hint_at": 3.0,
+ "options": [["Bağışlama", false], ["Hoşgörü, göz yumma", true]],
+ "meaning_title": "müsamaha = hoşgörü",
+ "meaning_lines": ["Bir davranışa karşı", "göz yummak, hoşgörmek."],
+ "contrast_lines": ["Suçtan vazgeçmeye ise", "“bağışlama” denir."],
+ "example": "Bu kadar gecikmeye müsamaha gösterilmez.", "example_at": 7.3, "cta_at": 8.4, "quiz_end": 9.6,
+ "music_seed": 371, "still_times": [0.0, 2.0, 3.6, 5.6, 7.0, 8.0, 9.0]}

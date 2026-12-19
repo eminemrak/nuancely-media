@@ -1,0 +1,10 @@
+{"format": "chain", "cut": 5.0,
+ "q1": {"word": "izan", "badge": "BİLDİĞİNİ SANIYOR MUSUN?", "question": "sence ne demek?", "comment_at": 0.15,
+  "options": [["Sabır", false], ["Anlayış, kavrayış", true]],
+  "tease": "Peki ya sıradaki kelime?"},
+ "q2": {"word": "temkin", "badge": "SIRADAKİ SORU", "question": "sence ne demek?", "comment_at": 0.15,
+  "options": [["Telaş", false], ["Ölçülü, ihtiyatlı davranış", true]],
+  "meaning_title": "temkin = ihtiyat",
+  "meaning_lines": ["Acele etmeden, ölçülü", "ve dikkatli davranmak."],
+  "contrast_lines": ["Her şeyi aceleyle yapmaya ise", "“telaş” denir."]},
+ "music_seed": 381, "still_times": [0.3, 3.8, 5.2, 8.5, 12.0]}
