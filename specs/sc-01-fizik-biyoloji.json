@@ -1,0 +1,8 @@
+{"q1": {"badge": "FİZİK SORUSU", "question": "Kuvvetin birimi nedir?", "answer": "NEWTON",
+        "count": 4, "hint": "İpucu: N ile başlıyor", "hint_at": 2.4, "letter_step": 0.12,
+        "tease": "Sıradaki soru: Biyoloji"},
+ "q2": {"badge": "BİYOLOJİ SORUSU", "question": "Hücrenin enerji santrali hangisidir?", "answer": "MİTOKONDRİ",
+        "count": 4, "hint": "İpucu: M ile başlıyor", "hint_at": 2.4, "letter_step": 0.1,
+        "fact_title": "Mitokondri", "fact": ["Hücrede enerji (ATP) üretir.", "Bu yüzden ona hücrenin", "enerji santrali denir."]},
+ "music_seed": 401,
+ "promo": {"src_start": 0.2}}
