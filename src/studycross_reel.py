@@ -56,16 +56,18 @@ class Q:
         self.hint = s.get("hint"); self.hint_at = s.get("hint_at", self.count / 2 + 0.3)
         self.T_REV = self.count + 0.3
         self.step = s.get("letter_step", 0.1)
-        self.t_done = self.T_REV + self.step * len(self.ans)
+        self.no_reveal = s.get("no_reveal", False)
+        self.t_done = self.T_REV + (0.3 if self.no_reveal else self.step * len(self.ans))
         self.tease = s.get("tease")
         self.fact = s.get("fact")
         self.T_PANEL = s.get("panel_at", self.t_done + 0.35)
         self.T_CTA = s.get("cta_at", self.T_PANEL + 1.0)
-        self.END = s.get("end", (self.T_CTA + 1.3) if self.fact else (self.t_done + 0.9))
+        self.END = s.get("end", (self.T_CTA + 1.3) if self.fact else (self.T_REV + 2.4 if self.no_reveal else self.t_done + 0.9))
 
     def ticks(self):
         out = [(float(i), "tick") for i in range(self.count)] + [(self.T_REV, "chime")]
-        out += [(self.T_REV + 0.25 + i * self.step, "key") for i in range(len(self.ans))]
+        if not self.no_reveal:
+            out += [(self.T_REV + 0.25 + i * self.step, "key") for i in range(len(self.ans))]
         return out
 
     def frame(self, t):
@@ -84,6 +86,13 @@ class Q:
             d.ellipse((W / 2 - 92, cy - 92, W / 2 + 92, cy + 92), outline=LIGHT, width=14)
             d.arc((W / 2 - 92, cy - 92, W / 2 + 92, cy + 92), -90, -90 + 360 * (1 - frac), fill=NAVY, width=14)
             ctext(d, W / 2, cy - 52, str(n), font("Bold", 96), INK)
+        elif self.no_reveal:
+            q = ease_back((t - self.T_REV) / 0.3)
+            def qm(ld, lw, lh):
+                ld.ellipse((lw / 2 - 90, lh / 2 - 90, lw / 2 + 90, lh / 2 + 90), fill=NAVY)
+                ctext(ld, lw / 2, lh / 2 - 62, "?", font("Bold", 120), WHITE)
+            paste_scaled(im, qm, q, W / 2, cy, (200, 200))
+            d = ImageDraw.Draw(im)
         else:
             q = ease_back((t - self.T_REV) / 0.3)
             paste_scaled(im, lambda ld, lw, lh: check(ld, lw / 2, lh / 2, 90, GREEN), q, W / 2, cy, (200, 200))
@@ -95,7 +104,7 @@ class Q:
         for i, ch in enumerate(self.ans):
             x = x0 + i * (bw + gap)
             st = self.T_REV + i * self.step
-            if t >= st:
+            if t >= st and not self.no_reveal:
                 q = ease_back((t - st) / 0.25)
                 fill, ol = GREEN_BG, GREEN
                 d.rounded_rectangle((x, by, x + bw, by + bh), 18, fill=fill, outline=ol, width=5)
@@ -121,6 +130,11 @@ class Q:
                 paste_scaled(im, lambda ld, lw, lh: pill(ld, lw / 2, 0, "Cevabını yoruma yaz", font("Bold", 40), LIGHT, NAVY, padx=36, pady=16),
                              q, W / 2, py + 38, (900, 90))
         d = ImageDraw.Draw(im)
+        if self.no_reveal and t >= self.T_REV + 0.2:
+            q = ease_back((t - self.T_REV - 0.2) / 0.35)
+            paste_scaled(im, lambda ld, lw, lh: pill(ld, lw / 2, 0, s.get("reveal_prompt", "Cevabı yoruma yaz"), font("Bold", 56), YEL, NAVY, padx=56, pady=28),
+                         q, W / 2, py + 60, (1000, 130))
+            d = ImageDraw.Draw(im)
         if self.tease and t >= self.t_done + 0.05:
             q = ease_back((t - self.t_done - 0.05) / 0.35)
             paste_scaled(im, lambda ld, lw, lh: pill(ld, lw / 2, 0, self.tease, font("Bold", 48), NAVY, WHITE, padx=46, pady=24),

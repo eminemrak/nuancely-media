@@ -1,0 +1,7 @@
+{"q1": {"badge": "GENEL KÜLTÜR SORUSU", "question": "Periyodik tabloda simgesi “Fe” olan element hangisidir?", "answer": "DEMİR",
+        "count": 4, "hint": "İpucu: D ile başlıyor", "hint_at": 2.4, "letter_step": 0.14,
+        "tease": "Sıradaki soru: Tarih"},
+ "q2": {"badge": "TARİH SORUSU", "question": "Yazıyı icat eden uygarlık hangisidir?", "answer": "SÜMERLER",
+        "count": 4, "hint": "İpucu: S ile başlıyor", "hint_at": 2.4, "no_reveal": true,
+        "reveal_prompt": "Cevabı yoruma yaz"},
+ "music_seed": 421, "promo": {"src_start": 0.2}}
