@@ -16,17 +16,19 @@ APP = "StudyCross"; APP_SUB = "Bulmacayla öğren · Mobil uygulama"
 SRC = "/mnt/user-data/uploads/4076f973-ScreenRecording_12-21-2026_02-51-01_1.mp4"
 
 
+_ic = {}
 def logo(size):
-    """Simple crossword-grid mark (own drawing, not the store icon)."""
-    S = size * 4
-    im = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    d.rounded_rectangle((0, 0, S - 1, S - 1), int(S * 0.225), fill=NAVY)
-    n, pad = 4, S * 0.17; c = (S - 2 * pad) / n
-    cells = {(0, 1), (1, 1), (2, 1), (3, 1), (1, 0), (1, 2), (1, 3)}
-    for (cx, cy) in cells:
-        x0, y0 = pad + cx * c, pad + cy * c
-        d.rounded_rectangle((x0 + 4, y0 + 4, x0 + c - 4, y0 + c - 4), int(c * 0.16), fill=YEL if (cx, cy) == (1, 1) else WHITE)
-    return im.resize((size, size), Image.LANCZOS)
+    """Real StudyCross app icon (assets/studycross-icon.png) with rounded-corner mask + hairline."""
+    if size not in _ic:
+        src = Image.open(os.path.join(HERE, "..", "assets", "studycross-icon.png")).convert("RGBA").resize((size, size), Image.LANCZOS)
+        m = Image.new("L", (size * 4, size * 4), 0)
+        ImageDraw.Draw(m).rounded_rectangle((0, 0, size * 4 - 1, size * 4 - 1), int(size * 4 * 0.225), fill=255)
+        m = m.resize((size, size), Image.LANCZOS)
+        out = Image.new("RGBA", (size, size), (0, 0, 0, 0)); out.paste(src, (0, 0), m)
+        ring = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+        ImageDraw.Draw(ring).rounded_rectangle((0, 0, size - 1, size - 1), int(size * 0.225), outline=LIGHT + (255,), width=max(2, size // 60))
+        out.alpha_composite(ring); _ic[size] = out
+    return _ic[size]
 
 
 def app_bar(im, y, alpha=1.0):
@@ -157,7 +159,7 @@ class Promo:
     DUR = 5.4
     PH_H, PH_W = 620, 302
     def __init__(self, s):
-        self.chips = s.get("chips", ["Biyolojiden genel kültüre temalar", "Ders notundan kendi bulmacan", "Hazır bulmacalar internetsiz"])
+        self.chips = s.get("chips", ["Hazır bulmacalar, internetsiz", "Kendi kaynağından bulmaca üret", "Biyolojiden genel kültüre temalar"])
         self.cta = s.get("cta", "Takip et  ·  yeni bulmacalar burada")
         self.x, self.y = (W - self.PH_W) // 2, 640
         n = int((self.DUR + 0.5) * FPS)
