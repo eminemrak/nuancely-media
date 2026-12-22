@@ -22,3 +22,8 @@
 - App ID: 6782062262. Kampanya bağlantısı: https://apps.apple.com/app/apple-store/id6782062262?pt=126169201&ct=<kampanya>&mt=8
 - ct değerleri: instagram_bio, ig_reklam, youtube ...
 - instagram_bio: https://apps.apple.com/app/apple-store/id6782062262?pt=126169201&ct=instagram_bio&mt=8
+
+## Instagram safe area (user rule, 2026-12-22)
+All new reels keep their content inside: top >= 250 px, bottom <= ~1480 px (caption/username zone below),
+sides >= ~130 px (right-hand action buttons start ~x=950 below y~900). StudyCross generators
+(studycross_reel.py, studycross_cartoon.py) already follow this. nuancely_reels.py is still full-frame (not yet converted).

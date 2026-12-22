@@ -34,14 +34,14 @@ def logo(size):
 def app_bar(im, y, alpha=1.0):
     BH = 150
     bar = Image.new("RGBA", (W, BH + 20), (0, 0, 0, 0)); d = ImageDraw.Draw(bar)
-    x0, x1 = 70, W - 70
+    x0, x1 = 130, W - 130
     sh = Image.new("L", bar.size, 0)
     ImageDraw.Draw(sh).rounded_rectangle((x0, 14, x1, BH + 6), 40, fill=55)
     bar.paste(Image.new("RGBA", bar.size, (28, 41, 109, 255)), (0, 0), sh.filter(ImageFilter.GaussianBlur(8)))
     d.rounded_rectangle((x0, 6, x1, BH), 40, fill=WHITE + (255,), outline=LIGHT + (255,), width=3)
     ic = logo(112); bar.paste(ic, (x0 + 20, 6 + (BH - 6 - 112) // 2), ic)
     d.text((x0 + 156, 26), APP, font=font("Bold", 50), fill=INK)
-    d.text((x0 + 156, 92), APP_SUB, font=font("Medium", 31), fill=MUTE)
+    d.text((x0 + 156, 92), APP_SUB, font=font("Medium", 28), fill=MUTE)
     if alpha < 1:
         bar.putalpha(bar.getchannel("A").point(lambda v: int(v * alpha)))
     im.paste(bar, (0, y), bar)
@@ -73,14 +73,14 @@ class Q:
     def frame(self, t):
         s = self.s
         im = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(im)
-        pill(d, W / 2, 285, s["badge"], font("Bold", 36), NAVY, WHITE, padx=40, pady=18)
+        pill(d, W / 2, 470, s["badge"], font("Bold", 36), NAVY, WHITE, padx=40, pady=18)
         # question
-        fq = font("Bold", 86)
-        y = 450
-        for ln in wrap(d, s["question"], fq, 900):
-            ctext(d, W / 2, y, ln, fq, INK); y += 112
+        fq = font("Bold", 76)
+        y = 545
+        for ln in wrap(d, s["question"], fq, 800):
+            ctext(d, W / 2, y, ln, fq, INK); y += 98
         # timer / check
-        cy = 930
+        cy = 1000
         if t < self.T_REV:
             n = max(1, self.count - int(t)); frac = t - int(t)
             d.ellipse((W / 2 - 92, cy - 92, W / 2 + 92, cy + 92), outline=LIGHT, width=14)
@@ -98,9 +98,9 @@ class Q:
             paste_scaled(im, lambda ld, lw, lh: check(ld, lw / 2, lh / 2, 90, GREEN), q, W / 2, cy, (200, 200))
             d = ImageDraw.Draw(im)
         # answer boxes
-        n = len(self.ans); gap = 14
-        bw = int(min(124, (960 - gap * (n - 1)) / n)); bh = int(bw * 1.2)
-        x0 = (W - (n * bw + (n - 1) * gap)) / 2; by = 1170
+        n = len(self.ans); gap = 12
+        bw = int(min(120, (820 - gap * (n - 1)) / n)); bh = int(bw * 1.2)
+        x0 = (W - (n * bw + (n - 1) * gap)) / 2; by = 1130
         for i, ch in enumerate(self.ans):
             x = x0 + i * (bw + gap)
             st = self.T_REV + i * self.step
@@ -119,12 +119,12 @@ class Q:
                     f = font("Bold", int(bw * 0.62)); bb = d.textbbox((0, 0), ch, font=f)
                     d.text((x + bw / 2 - (bb[0] + bb[2]) / 2, by + bh / 2 - (bb[1] + bb[3]) / 2), ch, font=f, fill=NAVY)
         # prompts under the boxes
-        py = by + bh + 60
+        py = by + bh + 50
         if t < self.T_REV:
             if self.hint and t >= self.hint_at:
                 q = ease_back((t - self.hint_at) / 0.35)
-                paste_scaled(im, lambda ld, lw, lh: pill(ld, lw / 2, 0, self.hint, font("Bold", 42), NAVY, WHITE, padx=38, pady=18),
-                             q, W / 2, py + 38, (980, 100))
+                paste_scaled(im, lambda ld, lw, lh: pill(ld, lw / 2, 0, self.hint, font("Bold", 38), NAVY, WHITE, padx=36, pady=16),
+                             q, W / 2, py + 38, (820, 90))
             elif t >= s.get("comment_at", 0.2):
                 q = ease_back((t - s.get("comment_at", 0.2)) / 0.35)
                 paste_scaled(im, lambda ld, lw, lh: pill(ld, lw / 2, 0, "Cevabını yoruma yaz", font("Bold", 40), LIGHT, NAVY, padx=36, pady=16),
@@ -132,25 +132,21 @@ class Q:
         d = ImageDraw.Draw(im)
         if self.no_reveal and t >= self.T_REV + 0.2:
             q = ease_back((t - self.T_REV - 0.2) / 0.35)
-            paste_scaled(im, lambda ld, lw, lh: pill(ld, lw / 2, 0, s.get("reveal_prompt", "Cevabı yoruma yaz"), font("Bold", 56), YEL, NAVY, padx=56, pady=28),
-                         q, W / 2, py + 60, (1000, 130))
+            paste_scaled(im, lambda ld, lw, lh: pill(ld, lw / 2, 0, s.get("reveal_prompt", "Cevabı yoruma yaz"), font("Bold", 50), YEL, NAVY, padx=50, pady=24),
+                         q, W / 2, py + 60, (820, 120))
             d = ImageDraw.Draw(im)
         if self.tease and t >= self.t_done + 0.05:
             q = ease_back((t - self.t_done - 0.05) / 0.35)
-            paste_scaled(im, lambda ld, lw, lh: pill(ld, lw / 2, 0, self.tease, font("Bold", 48), NAVY, WHITE, padx=46, pady=24),
-                         q, W / 2, py + 120, (1000, 120))
+            paste_scaled(im, lambda ld, lw, lh: pill(ld, lw / 2, 0, self.tease, font("Bold", 42), NAVY, WHITE, padx=44, pady=22),
+                         q, W / 2, py + 110, (820, 110))
         if self.fact and t >= self.T_PANEL:
             q = ease_out((t - self.T_PANEL) / 0.45)
-            top = int(H - (H - 1390) * q)
-            d.rounded_rectangle((70, top, W - 70, top + 490), 44, fill=NAVY)
-            d.text((120, top + 48), s["fact_title"], font=font("Bold", 54), fill=WHITE)
-            yy = top + 140
+            top = int(H - (H - 1300) * q)
+            d.rounded_rectangle((130, top, W - 130, top + 240), 36, fill=NAVY)
+            d.text((170, top + 26), s["fact_title"], font=font("Bold", 44), fill=WHITE)
+            yy = top + 92
             for ln in s["fact"]:
-                d.text((120, yy), ln, font=font("Medium", 44), fill=(214, 219, 244)); yy += 62
-            if t >= self.T_CTA:
-                q2 = ease_back((t - self.T_CTA) / 0.4)
-                paste_scaled(im, lambda ld, lw, lh: pill(ld, lw / 2, 0, "Her gün yeni bir bulmaca", font("Bold", 42), YEL, NAVY, padx=44, pady=20),
-                             q2, W / 2, top + 410, (900, 100))
+                d.text((170, yy), ln, font=font("Medium", 34), fill=(214, 219, 244)); yy += 46
         return im
 
 
@@ -171,7 +167,7 @@ class Chain:
 
 class Promo:
     DUR = 5.4
-    PH_H, PH_W = 620, 302
+    PH_H, PH_W = 470, 229
     def __init__(self, s):
         self.chips = s.get("chips", ["Hazır bulmacalar, internetsiz", "Kendi kaynağından bulmaca üret", "Biyolojiden genel kültüre temalar"])
         self.cta = s.get("cta", "Takip et  ·  yeni bulmacalar burada")
@@ -188,7 +184,7 @@ class Promo:
         ImageDraw.Draw(sh).rounded_rectangle((self.x, self.y + 14, self.x + self.PH_W, self.y + self.PH_H + 14), 30, fill=80)
         self.shadow = sh.filter(ImageFilter.GaussianBlur(22))
         ish = Image.new("L", (W, H), 0)
-        ImageDraw.Draw(ish).rounded_rectangle((W / 2 - 115, 175, W / 2 + 115, 405), 52, fill=70)
+        ImageDraw.Draw(ish).rounded_rectangle((W / 2 - 80, 275, W / 2 + 80, 435), 36, fill=70)
         self.icon_shadow = ish.filter(ImageFilter.GaussianBlur(20))
 
     def frame(self, lt):
@@ -196,23 +192,23 @@ class Promo:
         im.paste(Image.new("RGB", (W, H), NAVY), (0, 0), self.icon_shadow)
         im.paste(Image.new("RGB", (W, H), NAVY), (0, 0), self.shadow)
         s_ = 0.85 + 0.15 * ease_back(lt / 0.4)
-        ic = logo(int(230 * s_)); im.paste(ic, (int(W / 2 - ic.width / 2), int(280 - ic.height / 2)), ic)
+        ic = logo(int(160 * s_)); im.paste(ic, (int(W / 2 - ic.width / 2), int(355 - ic.height / 2)), ic)
         d = ImageDraw.Draw(im)
-        ctext(d, W / 2, 410, APP, font("Bold", 84), INK)
-        ctext(d, W / 2, 525, APP_SUB, font("Medium", 40), NAVY)
+        ctext(d, W / 2, 455, APP, font("Bold", 66), INK)
+        ctext(d, W / 2, 545, APP_SUB, font("Medium", 34), NAVY)
         im.paste(self.frames[min(len(self.frames) - 1, int(lt * FPS))], (self.x, self.y), self.mask)
         for i, label in enumerate(self.chips):
             st = 0.35 + i * 0.3
             if lt < st: continue
             def draw_chip(ld, lw, lh, label=label):
-                f = font("Bold", 38); tw = ld.textlength(label, font=f); x0 = (lw - tw - 136) / 2
-                ld.rounded_rectangle((x0, 0, x0 + tw + 136, 76), 38, fill=WHITE, outline=LIGHT, width=4)
-                check(ld, x0 + 46, 38, 23, GREEN)
-                ld.text((x0 + 86, 13), label, font=f, fill=INK)
-            paste_scaled(im, draw_chip, ease_back((lt - st) / 0.35), W / 2, 1320 + i * 90, (960, 78))
+                f = font("Bold", 34); tw = ld.textlength(label, font=f); x0 = (lw - tw - 124) / 2
+                ld.rounded_rectangle((x0, 0, x0 + tw + 124, 70), 35, fill=WHITE, outline=LIGHT, width=4)
+                check(ld, x0 + 42, 35, 21, GREEN)
+                ld.text((x0 + 78, 12), label, font=f, fill=INK)
+            paste_scaled(im, draw_chip, ease_back((lt - st) / 0.35), W / 2, 1175 + i * 78, (820, 72))
         if lt >= 1.5:
-            paste_scaled(im, lambda ld, lw, lh: pill(ld, lw / 2, 0, self.cta, font("Bold", 44), NAVY, WHITE, padx=48, pady=26),
-                         ease_back((lt - 1.5) / 0.4), W / 2, 1610, (1040, 120))
+            paste_scaled(im, lambda ld, lw, lh: pill(ld, lw / 2, 0, self.cta, font("Bold", 38), NAVY, WHITE, padx=44, pady=22),
+                         ease_back((lt - 1.5) / 0.4), W / 2, 1440, (820, 100))
         return im
 
 
@@ -225,7 +221,7 @@ def build(spec, out, stills=False):
     def bframe(t):
         im = body.frame(t)
         q = ease_out((t - BAR_IN) / 0.4)
-        if q > 0: app_bar(im, int(70 - 50 * (1 - q)), q)
+        if q > 0: app_bar(im, int(250 - 30 * (1 - q)), q)
         return im
 
     def frame(t):

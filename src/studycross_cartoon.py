@@ -24,8 +24,8 @@ T_CARD = T_REC + REC_DUR + 0.05
 CARD_DUR = 2.6
 DUR = T_CARD + CARD_DUR
 BPW, BPH = 230.0, 459.0          # phone base size (scale 1 = lying on desk)
-S_FULL = 2.3
-SCR_W, SCR_H = 502, 1028         # recording as shown at full zoom
+S_FULL = 1.9
+SCR_W, SCR_H = 410, 845         # recording as shown at full zoom
 
 def e_io(x):
     x = clamp(x); return 3 * x * x - 2 * x * x * x
@@ -165,7 +165,7 @@ def pil_to_surface(im):
 def phone_state(t):
     """cx, cy, scale of the phone."""
     q = e_io((t - T_LIFT0) / (T_LIFT1 - T_LIFT0))
-    return 540, 1450 + (960 - 1450) * q, 1 + (S_FULL - 1) * q
+    return 540, 1450 + (990 - 1450) * q, 1 + (S_FULL - 1) * q
 
 def render_scene(t, rec):
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(surf)
@@ -223,22 +223,22 @@ def render_scene(t, rec):
 def end_card(lt):
     im = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(im)
     s_ = 0.85 + 0.15 * ease_back(lt / 0.4)
-    ic = logo(int(260 * s_)); im.paste(ic, (int(W / 2 - ic.width / 2), int(420 - ic.height / 2)), ic)
+    ic = logo(int(200 * s_)); im.paste(ic, (int(W / 2 - ic.width / 2), int(450 - ic.height / 2)), ic)
     d = ImageDraw.Draw(im)
-    ctext(d, W / 2, 580, APP, font("Bold", 92), INK)
-    ctext(d, W / 2, 705, "Bulmacayla öğren", font("Medium", 50), NAVY)
+    ctext(d, W / 2, 590, APP, font("Bold", 76), INK)
+    ctext(d, W / 2, 700, "Bulmacayla öğren", font("Medium", 42), NAVY)
     lines = ["Hazır bulmacalar, internetsiz", "Kendi kaynağından bulmaca üret", "Biyolojiden genel kültüre temalar"]
     for i, label in enumerate(lines):
         st = 0.3 + i * 0.25
         if lt < st: continue
         def draw_chip(ld, lw, lh, label=label):
-            f = font("Bold", 42); tw = ld.textlength(label, font=f); x0 = (lw - tw - 150) / 2
-            ld.rounded_rectangle((x0, 0, x0 + tw + 150, 86), 43, fill=WHITE, outline=LIGHT, width=4)
-            check(ld, x0 + 52, 43, 26, GREEN); ld.text((x0 + 96, 15), label, font=f, fill=INK)
-        paste_scaled(im, draw_chip, ease_back((lt - st) / 0.35), W / 2, 930 + i * 112, (980, 90))
+            f = font("Bold", 36); tw = ld.textlength(label, font=f); x0 = (lw - tw - 130) / 2
+            ld.rounded_rectangle((x0, 0, x0 + tw + 130, 74), 37, fill=WHITE, outline=LIGHT, width=4)
+            check(ld, x0 + 44, 37, 22, GREEN); ld.text((x0 + 82, 12), label, font=f, fill=INK)
+        paste_scaled(im, draw_chip, ease_back((lt - st) / 0.35), W / 2, 850 + i * 100, (820, 80))
     if lt >= 1.1:
-        paste_scaled(im, lambda ld, lw, lh: pill(ld, lw / 2, 0, "Takip et  ·  yeni bulmacalar burada", font("Bold", 46), NAVY, WHITE, padx=50, pady=28),
-                     ease_back((lt - 1.1) / 0.4), W / 2, 1360, (1040, 130))
+        paste_scaled(im, lambda ld, lw, lh: pill(ld, lw / 2, 0, "Takip et  ·  yeni bulmacalar burada", font("Bold", 40), NAVY, WHITE, padx=44, pady=24),
+                     ease_back((lt - 1.1) / 0.4), W / 2, 1230, (820, 120))
     return im
 
 def overlay(im, t):
@@ -247,26 +247,26 @@ def overlay(im, t):
         a = 1.0 if t < 3.0 else 1 - (t - 3.0) / 0.4
         q = ease_back(t / 0.4)
         if a > 0.01:
-            paste_scaled(im, lambda ld, lw, lh: pill(ld, lw / 2, 0, "Ders çalışmak sıkıcı mı?", font("Bold", 66), NAVY, WHITE, padx=52, pady=30),
-                         q, W / 2, 190, (1040, 140))
+            paste_scaled(im, lambda ld, lw, lh: pill(ld, lw / 2, 0, "Ders çalışmak sıkıcı mı?", font("Bold", 56), NAVY, WHITE, padx=44, pady=26),
+                         q, W / 2, 360, (860, 130))
     if t >= 4.4:
         q = ease_out((t - 4.4) / 0.4)
-        app_bar(im, int(70 - 50 * (1 - q)), q)
+        app_bar(im, int(250 - 30 * (1 - q)), q)
         if t >= 5.0:
-            paste_scaled(im, lambda ld, lw, lh: pill(ld, lw / 2, 0, "Bulmacayla öğren", font("Bold", 52), NAVY, WHITE, padx=46, pady=22),
-                         ease_back((t - 5.0) / 0.4), W / 2, 318, (900, 110))
+            paste_scaled(im, lambda ld, lw, lh: pill(ld, lw / 2, 0, "Bulmacayla öğren", font("Bold", 46), NAVY, WHITE, padx=40, pady=20),
+                         ease_back((t - 5.0) / 0.4), W / 2, 470, (860, 100))
     chips = ["Hazır bulmacalar, internetsiz", "Kendi kaynağından bulmaca üret", "Biyolojiden genel kültüre temalar"]
     for i, label in enumerate(chips):
         st = T_REC + 2.2 + i * 2.6
         if t < st or t >= T_CARD: continue
         def draw_chip(ld, lw, lh, label=label):
-            f = font("Bold", 40); tw = ld.textlength(label, font=f); x0 = (lw - tw - 140) / 2
-            ld.rounded_rectangle((x0, 0, x0 + tw + 140, 80), 40, fill=WHITE, outline=NAVY, width=4)
-            check(ld, x0 + 48, 40, 24, GREEN); ld.text((x0 + 90, 14), label, font=f, fill=INK)
+            f = font("Bold", 34); tw = ld.textlength(label, font=f); x0 = (lw - tw - 124) / 2
+            ld.rounded_rectangle((x0, 0, x0 + tw + 124, 70), 35, fill=WHITE, outline=NAVY, width=4)
+            check(ld, x0 + 42, 35, 21, GREEN); ld.text((x0 + 78, 12), label, font=f, fill=INK)
         out = ease_out((t - st - 2.2) / 0.25) if t > st + 2.2 else 0
         sc = ease_back((t - st) / 0.35) * (1 - out)
         if sc > 0.02:
-            paste_scaled(im, draw_chip, sc, W / 2, 1720, (980, 84))
+            paste_scaled(im, draw_chip, sc, W / 2, 1470, (820, 84))
     return im
 
 
