@@ -1,0 +1,17 @@
+{
+ "q1": {
+  "badge": "COĞRAFYA SORUSU",
+  "question": "Dünyanın en derin gölü hangisidir?",
+  "answer": "BAYKAL",
+  "count": 4,
+  "hint": "İpucu: B ile başlıyor",
+  "hint_at": 2.4,
+  "letter_step": 0.14
+ },
+ "music_seed": 451,
+ "promo": {
+  "v2": true,
+  "src_start": 0.2,
+  "hook": "Notların bulmacaya dönüşse?"
+ }
+}

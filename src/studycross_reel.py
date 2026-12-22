@@ -5,7 +5,7 @@ comment prompt, chain question right after the reveal, short fact, app promo, lo
 
 Usage: python3 studycross_reel.py spec.json OUT.mp4 [--stills]
 """
-import json, os, subprocess, sys
+import math, json, os, subprocess, sys
 from PIL import Image, ImageDraw, ImageFilter
 from nuancely_reels import (W, H, FPS, font, clamp, ease_out, ease_back, mix, ctext, pill, paste_scaled, check, wrap, HERE)
 
@@ -154,15 +154,17 @@ class Chain:
     def __init__(self, s):
         self.s = s
         q1 = dict(s["q1"]); self.q1 = Q(q1)
-        self.q2 = Q(s["q2"])
+        self.q2 = Q(s["q2"]) if "q2" in s else None
         self.cut = s.get("cut", self.q1.t_done + 0.9)
-        self.END = self.cut + self.q2.END
+        self.END = self.cut + self.q2.END if self.q2 else self.q1.END
 
     def ticks(self):
+        if not self.q2: return list(self.q1.ticks())
         return [x for x in self.q1.ticks() if x[0] < self.cut] + [(t + self.cut, k) for t, k in self.q2.ticks()]
 
     def frame(self, t):
-        return self.q1.frame(t) if t < self.cut else self.q2.frame(t - self.cut)
+        if not self.q2 or t < self.cut: return self.q1.frame(t)
+        return self.q2.frame(t - self.cut)
 
 
 class Promo:
@@ -220,10 +222,115 @@ class Promo:
         return im
 
 
+class Promo2:
+    """Animated app promo: hook, floating phone, benefit cards, pulsing CTA, bouncing 'link in bio'."""
+    DUR = 8.4
+    PH_W, PH_H = 240, 492
+    CARDS = [(1.5, "Kendi notundan bulmaca üret"), (2.2, "Hazır temalı bulmacalar, internetsiz"), (2.9, "Oynayarak pekiştir, sıkılmadan çalış")]
+    T_CTA, T_STORE, T_BIO = 3.9, 4.5, 5.1
+
+    def __init__(self, s):
+        self.hook = s.get("hook", "Notların bulmacaya dönüşse?")
+        self.cta = s.get("cta", "Hemen ücretsiz hakkını kullan")
+        self.store = s.get("store", "App Store'dan indir")
+        self.bio = s.get("bio", "Link biyografide")
+        n = int((self.DUR + 0.5) * FPS)
+        raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", str(s.get("src_start", 0.2)), "-stream_loop", "-1", "-i", SRC,
+                              "-t", f"{n / FPS:.3f}", "-vf", f"fps={FPS},crop=884:1810:0:110,scale={self.PH_W - 14}:{self.PH_H - 14}",
+                              "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+        sz = (self.PH_W - 14) * (self.PH_H - 14) * 3
+        self.frames = [Image.frombuffer("RGB", (self.PH_W - 14, self.PH_H - 14), raw[i * sz:(i + 1) * sz]) for i in range(len(raw) // sz)]
+        import random
+        rnd = random.Random(5)
+        self.parts = []
+        for st in (1.5, 2.2, 2.9, 3.9):
+            for _ in range(9):
+                a = rnd.uniform(0, 6.283); v = rnd.uniform(120, 340)
+                self.parts.append((st, a, v, rnd.choice([YEL, NAVY, (120, 140, 230)]), rnd.uniform(8, 16)))
+
+    def ticks(self):
+        return [(c[0], "key") for c in self.CARDS] + [(self.T_CTA, "chime"), (self.T_STORE, "key"), (self.T_BIO, "key")]
+
+    def phone(self, lt):
+        w, h = self.PH_W, self.PH_H
+        lay = Image.new("RGBA", (w + 40, h + 40), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        d.rounded_rectangle((20, 20, 20 + w, 20 + h), 40, fill=NAVY)
+        scr = self.frames[min(len(self.frames) - 1, int(lt * FPS))]
+        m = Image.new("L", scr.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, scr.width - 1, scr.height - 1), 32, fill=255)
+        lay.paste(scr, (27, 27), m)
+        return lay
+
+    def frame(self, lt):
+        im = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(im)
+        # hook words pop one by one
+        fh = font("Bold", 64); lines = wrap(d, self.hook, fh, 800); k = 0
+        for li, ln in enumerate(lines):
+            words = ln.split(); xs = d.textlength(ln, font=fh); x = W / 2 - xs / 2
+            for wd in words:
+                st = 0.1 + 0.18 * k; k += 1; ww = d.textlength(wd + " ", font=fh)
+                q = ease_back((lt - st) / 0.35)
+                if q > 0:
+                    def dw(ld, lw, lh, wd=wd): ld.text((10, 10), wd, font=fh, fill=NAVY)
+                    cw = int(d.textlength(wd, font=fh)) + 30
+                    paste_scaled(im, dw, q, x + (ww - d.textlength(" ", font=fh)) / 2, 285 + li * 78, (cw, 110))
+                x += ww
+        # floating phone
+        pq = ease_back((lt - 0.5) / 0.6)
+        if pq > 0:
+            lay = self.phone(lt)
+            ang = 3 * math.sin(lt * 2.2); bob = 9 * math.sin(lt * 2.6)
+            lay = lay.rotate(ang, resample=Image.BICUBIC, expand=True)
+            sc = 0.6 + 0.4 * pq
+            lay = lay.resize((int(lay.width * sc), int(lay.height * sc)), Image.LANCZOS)
+            im.paste(lay, (int(W / 2 - lay.width / 2), int(700 + bob - lay.height / 2)), lay)
+            # icon + name floating
+            ib = 8 * math.sin(lt * 3 + 1)
+            ic = logo(max(2, int(130 * min(1, pq))))
+            if ic.width > 4: im.paste(ic, (int(300 - ic.width / 2), int(560 + ib - ic.height / 2)), ic)
+            if lt > 0.9:
+                paste_scaled(im, lambda ld, lw, lh: pill(ld, lw / 2, 0, "StudyCross", font("Bold", 40), YEL, NAVY, padx=34, pady=18),
+                             ease_back((lt - 0.9) / 0.35), 800, 840 + ib, (300, 90))
+        # benefit cards slide in
+        for i, (st, label) in enumerate(self.CARDS):
+            q = ease_out((lt - st) / 0.4)
+            if q <= 0: continue
+            def dc(ld, lw, lh, label=label):
+                f = font("Bold", 34)
+                ld.rounded_rectangle((0, 0, lw - 1, 74), 37, fill=WHITE, outline=NAVY, width=4)
+                ld.ellipse((18, 15, 62, 59), fill=GREEN); check(ld, 40, 37, 13, WHITE)
+                ld.text((82, 14), label, font=f, fill=INK)
+            lay = Image.new("RGBA", (820, 76), (0, 0, 0, 0)); dc(ImageDraw.Draw(lay), 820, 76)
+            lay.putalpha(lay.getchannel("A").point(lambda a: int(a * q)))
+            im.paste(lay, (int(130 + (1 - q) * (-300 if i % 2 == 0 else 300)), 995 + i * 88), lay)
+        # CTA pulsing
+        if lt >= self.T_CTA:
+            pul = 1 + 0.045 * math.sin((lt - self.T_CTA) * 7)
+            paste_scaled(im, lambda ld, lw, lh: pill(ld, lw / 2, 0, self.cta, font("Bold", 44), YEL, NAVY, padx=50, pady=26),
+                         ease_back((lt - self.T_CTA) / 0.4) * pul, W / 2, 1305, (820, 120))
+        if lt >= self.T_STORE:
+            paste_scaled(im, lambda ld, lw, lh: pill(ld, lw / 2, 0, self.store, font("Bold", 38), NAVY, WHITE, padx=46, pady=22),
+                         ease_back((lt - self.T_STORE) / 0.4), W / 2, 1385, (820, 100))
+        if lt >= self.T_BIO:
+            bob = 9 * abs(math.sin((lt - self.T_BIO) * 5))
+            q = ease_out((lt - self.T_BIO) / 0.3)
+            ctext(d, W / 2 + 22, 1432 - 0 * q, self.bio, font("Bold", 34), NAVY)
+            ax, ay = W / 2 - d.textlength(self.bio, font=font("Bold", 34)) / 2 - 20, 1452 - bob
+            d.polygon([(ax - 16, ay + 8), (ax + 16, ay + 8), (ax, ay - 14)], fill=NAVY)
+        # confetti bursts
+        for st, a, v, col, r in self.parts:
+            u = lt - st
+            if 0 < u < 0.9:
+                cx = (W / 2 if st < 3.5 else W / 2) + math.cos(a) * v * u; cy = (1030 + [1.5, 2.2, 2.9, 3.9].index(st) * 0 if st < 3.5 else 1305) + math.sin(a) * v * u + 160 * u * u
+                rr = r * (1 - u / 0.9)
+                d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), fill=col)
+        return im
+
+
 def build(spec, out, stills=False):
     body = Chain(spec)
-    promo = Promo(spec.get("promo", {}))
-    t_promo = body.END; dur = t_promo + Promo.DUR
+    ps = spec.get("promo", {})
+    promo = Promo2(ps) if ps.get("v2") else Promo(ps)
+    t_promo = body.END; dur = t_promo + promo.DUR
     LOOP, XF, BAR_IN = 0.4, 0.3, spec.get("bar_in", 1.2)
 
     def bframe(t):
@@ -256,7 +363,8 @@ def build(spec, out, stills=False):
     music = out + ".music.wav"
     subprocess.run([sys.executable, os.path.join(HERE, "music.py"), music, str(dur), str(spec.get("music_seed", 7))], check=True)
     terms = []
-    for at, kind in body.ticks():
+    allticks = list(body.ticks()) + ([(t + t_promo, k) for t, k in promo.ticks()] if hasattr(promo, 'ticks') else [])
+    for at, kind in allticks:
         if kind == "tick": terms.append(f"0.5*sin(2*PI*1400*(t-{at}))*exp(-60*abs(t-{at}))*gte(t,{at})")
         elif kind == "key": terms.append(f"0.22*sin(2*PI*2200*(t-{at}))*exp(-120*abs(t-{at}))*gte(t,{at})")
         elif kind == "chime":
