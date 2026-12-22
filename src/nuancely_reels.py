@@ -416,13 +416,26 @@ def build(spec, out, stills=False):
     def bframe(t):
         return with_app_bar(body.frame(t), t, spec.get("bar_in", BAR_IN)) if spec.get("app_bar", True) else body.frame(t)
 
-    def frame(t):
+    def raw_frame(t):
         if promo is None or t < t_promo:
             return bframe(t)
         lt = t - t_promo
         if lt < XF:
             return Image.blend(bframe(t), promo.frame(lt), ease_out(lt / XF))
         return promo.frame(lt)
+
+    # Instagram safe area: content crop (y 90..1730) is scaled to 0.75 and placed at y 250..1480, x 135..945
+    SAFE_S, SRC_Y0, SRC_Y1, DST_Y0 = 0.75, 90, 1730, 250
+
+    def frame(t):
+        im = raw_frame(t)
+        if not spec.get("safe_area", True):
+            return im
+        crop = im.crop((0, SRC_Y0, W, SRC_Y1))
+        crop = crop.resize((int(W * SAFE_S), int((SRC_Y1 - SRC_Y0) * SAFE_S)), Image.LANCZOS)
+        out_im = Image.new("RGB", (W, H), CREAM)
+        out_im.paste(crop, ((W - crop.width) // 2, DST_Y0))
+        return out_im
 
     if stills:
         os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
