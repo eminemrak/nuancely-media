@@ -170,6 +170,7 @@ class Promo:
     PH_H, PH_W = 470, 229
     def __init__(self, s):
         self.chips = s.get("chips", ["Hazır bulmacalar, internetsiz", "Kendi kaynağından bulmaca üret", "Biyolojiden genel kültüre temalar"])
+        self.hook = s.get("hook")
         self.cta = s.get("cta", "Takip et  ·  yeni bulmacalar burada")
         self.x, self.y = (W - self.PH_W) // 2, 640
         n = int((self.DUR + 0.5) * FPS)
@@ -184,7 +185,7 @@ class Promo:
         ImageDraw.Draw(sh).rounded_rectangle((self.x, self.y + 14, self.x + self.PH_W, self.y + self.PH_H + 14), 30, fill=80)
         self.shadow = sh.filter(ImageFilter.GaussianBlur(22))
         ish = Image.new("L", (W, H), 0)
-        ImageDraw.Draw(ish).rounded_rectangle((W / 2 - 80, 275, W / 2 + 80, 435), 36, fill=70)
+        ImageDraw.Draw(ish).rounded_rectangle((W / 2 - 55, 435, W / 2 + 55, 545), 26, fill=70) if self.hook else ImageDraw.Draw(ish).rounded_rectangle((W / 2 - 80, 275, W / 2 + 80, 435), 36, fill=70)
         self.icon_shadow = ish.filter(ImageFilter.GaussianBlur(20))
 
     def frame(self, lt):
@@ -192,10 +193,17 @@ class Promo:
         im.paste(Image.new("RGB", (W, H), NAVY), (0, 0), self.icon_shadow)
         im.paste(Image.new("RGB", (W, H), NAVY), (0, 0), self.shadow)
         s_ = 0.85 + 0.15 * ease_back(lt / 0.4)
-        ic = logo(int(160 * s_)); im.paste(ic, (int(W / 2 - ic.width / 2), int(355 - ic.height / 2)), ic)
         d = ImageDraw.Draw(im)
-        ctext(d, W / 2, 455, APP, font("Bold", 66), INK)
-        ctext(d, W / 2, 545, APP_SUB, font("Medium", 34), NAVY)
+        if self.hook:
+            ic = logo(int(110 * s_)); im.paste(ic, (int(W / 2 - ic.width / 2), int(490 - ic.height / 2)), ic)
+            fh = font("Bold", 58)
+            for k, ln in enumerate(wrap(d, self.hook, fh, 800)):
+                ctext(d, W / 2, 262 + 70 * k, ln, fh, NAVY)
+            ctext(d, W / 2, 560, APP, font("Bold", 46), INK)
+        else:
+            ic = logo(int(160 * s_)); im.paste(ic, (int(W / 2 - ic.width / 2), int(355 - ic.height / 2)), ic)
+            ctext(d, W / 2, 455, APP, font("Bold", 66), INK)
+            ctext(d, W / 2, 545, APP_SUB, font("Medium", 34), NAVY)
         im.paste(self.frames[min(len(self.frames) - 1, int(lt * FPS))], (self.x, self.y), self.mask)
         for i, label in enumerate(self.chips):
             st = 0.35 + i * 0.3

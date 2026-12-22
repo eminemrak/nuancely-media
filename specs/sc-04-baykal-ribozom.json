@@ -1,0 +1,32 @@
+{
+ "q1": {
+  "badge": "COĞRAFYA SORUSU",
+  "question": "Dünyanın en derin gölü hangisidir?",
+  "answer": "BAYKAL",
+  "count": 4,
+  "hint": "İpucu: B ile başlıyor",
+  "hint_at": 2.4,
+  "letter_step": 0.14,
+  "tease": "Sıradaki soru: Biyoloji"
+ },
+ "q2": {
+  "badge": "BİYOLOJİ SORUSU",
+  "question": "Hücrede protein sentezleyen yapı hangisidir?",
+  "answer": "RİBOZOM",
+  "count": 4,
+  "hint": "İpucu: R ile başlıyor",
+  "hint_at": 2.4,
+  "no_reveal": true,
+  "reveal_prompt": "Cevabı yoruma yaz"
+ },
+ "music_seed": 437,
+ "promo": {
+  "src_start": 0.2,
+  "hook": "Notların bulmacaya dönüşse?",
+  "chips": [
+   "Hazır bulmacalar, internetsiz",
+   "Kendi kaynağından bulmaca üret"
+  ],
+  "cta": "Hemen ücretsiz hakkını kullan"
+ }
+}
