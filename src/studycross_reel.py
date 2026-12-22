@@ -85,7 +85,7 @@ class Q:
             n = max(1, self.count - int(t)); frac = t - int(t)
             d.ellipse((W / 2 - 92, cy - 92, W / 2 + 92, cy + 92), outline=LIGHT, width=14)
             d.arc((W / 2 - 92, cy - 92, W / 2 + 92, cy + 92), -90, -90 + 360 * (1 - frac), fill=NAVY, width=14)
-            ctext(d, W / 2, cy - 52, str(n), font("Bold", 96), INK)
+            d.text((W / 2, cy), str(n), font=font("Bold", 96), fill=INK, anchor="mm")
         elif self.no_reveal:
             q = ease_back((t - self.T_REV) / 0.3)
             def qm(ld, lw, lh):
@@ -156,7 +156,7 @@ class Chain:
         q1 = dict(s["q1"]); self.q1 = Q(q1)
         self.q2 = Q(s["q2"]) if "q2" in s else None
         self.cut = s.get("cut", self.q1.t_done + 0.9)
-        self.END = self.cut + self.q2.END if self.q2 else self.q1.END
+        self.END = self.cut + self.q2.END if self.q2 else (self.q1.t_done + s["tail"] if "tail" in s else self.q1.END)
 
     def ticks(self):
         if not self.q2: return list(self.q1.ticks())
@@ -233,7 +233,7 @@ class Promo2:
         self.hook = s.get("hook", "Notların bulmacaya dönüşse?")
         self.cta = s.get("cta", "Hemen ücretsiz hakkını kullan")
         self.store = s.get("store", "App Store'dan indir")
-        self.bio = s.get("bio", "Link biyografide")
+        self.bio = s.get("bio", "Link bio'da")
         n = int((self.DUR + 0.5) * FPS)
         raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", str(s.get("src_start", 0.2)), "-stream_loop", "-1", "-i", SRC,
                               "-t", f"{n / FPS:.3f}", "-vf", f"fps={FPS},crop=884:1810:0:110,scale={self.PH_W - 14}:{self.PH_H - 14}",

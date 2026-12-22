@@ -13,5 +13,6 @@
   "v2": true,
   "src_start": 0.2,
   "hook": "Notların bulmacaya dönüşse?"
- }
+ },
+ "tail": 0.3
 }
