@@ -1,0 +1,18 @@
+{
+ "q1": {
+  "badge": "FİZİK SORUSU",
+  "question": "Elektrik akımının birimi nedir?",
+  "answer": "AMPER",
+  "count": 4,
+  "hint": "İpucu: A ile başlıyor",
+  "hint_at": 2.4,
+  "letter_step": 0.14
+ },
+ "music_seed": 463,
+ "promo": {
+  "v2": true,
+  "src_start": 0.2,
+  "hook": "Notların bulmacaya dönüşse?"
+ },
+ "tail": 0.3
+}
