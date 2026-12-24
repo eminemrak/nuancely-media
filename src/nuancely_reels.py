@@ -93,7 +93,7 @@ def app_icon(size):
     return _icon_cache[size]
 
 APP_NAME = "Nuancely"
-APP_SUB = "Mobil uygulama · App Store'da"
+APP_SUB = "App Store ve Play Store'da"
 
 def _phone_glyph(d, x, y, h, col):
     w = int(h * 0.6)
@@ -409,18 +409,18 @@ import math
 class Promo2N:
     """Animated app promo: hook, floating phone, benefit cards, pulsing CTA, bouncing 'link in bio'."""
     DUR = 8.4
-    PH_W, PH_H = 240, 492
+    PH_W, PH_H = 248, 523
     CARDS = [(1.5, "Pratik: günde 10 saniye yeter"), (2.2, "Kolay: tek parmakla oyna"), (2.9, "İnternetsiz de çalışır")]
-    T_CTA, T_STORE, T_BIO = 3.9, 4.5, 5.1
+    T_CTA, T_STORE, T_BIO = 3.9, 0.25, 5.1
 
     def __init__(self, s):
         self.hook = s.get("hook", "Kelime hazneni 10 saniyede genişlet")
         self.cta = s.get("cta", "Her gün yeni bir kelime")
-        self.store = s.get("store", "App Store ve Google Play'den indir")
+        self.store = s.get("store", "App Store ve Play Store'da")
         self.bio = s.get("bio", "Link bio'da")
         n = int((self.DUR + 0.5) * FPS)
         raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", str(s.get("src_start", 1.8)), "-stream_loop", "-1", "-i", s.get("src", DEFAULT_SRC),
-                              "-t", f"{n / FPS:.3f}", "-vf", f"fps={FPS},crop=884:1810:0:110,scale={self.PH_W - 14}:{self.PH_H - 14}",
+                              "-t", f"{n / FPS:.3f}", "-vf", f"fps={FPS},scale={self.PH_W - 14}:{self.PH_H - 14}",
                               "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
         sz = (self.PH_W - 14) * (self.PH_H - 14) * 3
         self.frames = [Image.frombuffer("RGB", (self.PH_W - 14, self.PH_H - 14), raw[i * sz:(i + 1) * sz]) for i in range(len(raw) // sz)]
@@ -442,6 +442,7 @@ class Promo2N:
         scr = self.frames[min(len(self.frames) - 1, int(lt * FPS))]
         m = Image.new("L", scr.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, scr.width - 1, scr.height - 1), 32, fill=255)
         lay.paste(scr, (27, 27), m)
+        ImageDraw.Draw(lay).rounded_rectangle((20 + w / 2 - 34, 36, 20 + w / 2 + 34, 52), 8, fill=(15, 12, 10))
         return lay
 
     def frame(self, lt):
@@ -466,7 +467,7 @@ class Promo2N:
             lay = lay.rotate(ang, resample=Image.BICUBIC, expand=True)
             sc = 0.6 + 0.4 * pq
             lay = lay.resize((int(lay.width * sc), int(lay.height * sc)), Image.LANCZOS)
-            im.paste(lay, (int(W / 2 - lay.width / 2), int(700 + bob - lay.height / 2)), lay)
+            im.paste(lay, (int(W / 2 - lay.width / 2), int(702 + bob - lay.height / 2)), lay)
             # icon + name floating
             ib = 8 * math.sin(lt * 3 + 1)
             ic = app_icon(max(2, int(130 * min(1, pq))))

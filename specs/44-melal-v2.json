@@ -1,7 +1,7 @@
 {
  "format": "quiz",
  "word": "melal",
- "badge": "BİLDİĞİNİ SANIYOR MUSUN?",
+ "badge": "GÜNÜN KELİME SORUSU",
  "question": "sence ne demek?",
  "comment_at": 0.15,
  "count": 5,
@@ -38,12 +38,12 @@
  },
  "still_times": [
   0.0,
-  2.0,
   3.6,
-  5.6,
-  7.4,
-  9.5,
-  11.0,
-  13.5
+  6.8,
+  8.9,
+  9.6,
+  10.6,
+  12.0,
+  15.0
  ]
 }
