@@ -406,6 +406,8 @@ class Promo:
         return im
 
 import math
+SH0 = 508
+
 class Promo2N:
     """Animated app promo: hook, floating phone, benefit cards, pulsing CTA, bouncing 'link in bio'."""
     DUR = 8.4
@@ -420,10 +422,26 @@ class Promo2N:
         self.bio = s.get("bio", "Link bio'da")
         n = int((self.DUR + 0.5) * FPS)
         raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", str(s.get("src_start", 1.8)), "-stream_loop", "-1", "-i", s.get("src", DEFAULT_SRC),
-                              "-t", f"{n / FPS:.3f}", "-vf", f"fps={FPS},scale={self.PH_W - 14}:{self.PH_H - 14}",
+                              "-t", f"{n / FPS:.3f}", "-vf", f"fps={FPS},scale={self.PH_W - 14}:{SH0}",
                               "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
-        sz = (self.PH_W - 14) * (self.PH_H - 14) * 3
-        self.frames = [Image.frombuffer("RGB", (self.PH_W - 14, self.PH_H - 14), raw[i * sz:(i + 1) * sz]) for i in range(len(raw) // sz)]
+        SW = self.PH_W - 14
+        sz = SW * SH0 * 3
+        EXT, TOP = 24, SH0 + 24 - (self.PH_H - 14)   # extend canvas below, crop top margin
+        patch = Image.new("RGBA", (SW, SH0 + EXT), (0, 0, 0, 0)); pd = ImageDraw.Draw(patch)
+        y0 = 501
+        pd.rounded_rectangle((5, y0 - 12, SW - 5, SH0 + EXT - 1), 12, fill=(255, 255, 255, 255))
+        pd.rectangle((5, y0 - 12, SW - 5, y0 - 1), fill=(0, 0, 0, 0))
+        pd.rounded_rectangle((8, y0 - 16, 62, SH0 + EXT - 5), 14, fill=PEACH + (255,))
+        pd.rectangle((5, y0 - 12, SW - 5, y0 - 1), fill=(0, 0, 0, 0))
+        ft = font("Bold", 8)
+        for cx, lab, col in ((35, "Bugün", BROWN), (90, "Quiz", MUTED), (145, "Arşiv", MUTED), (200, "Story", MUTED)):
+            pd.text((cx - pd.textlength(lab, font=ft) / 2, y0 + 3), lab, font=ft, fill=col + (255,))
+        self.frames = []
+        for k in range(len(raw) // sz):
+            fr = Image.frombuffer("RGB", (SW, SH0), raw[k * sz:(k + 1) * sz])
+            cv = Image.new("RGB", (SW, SH0 + EXT), CREAM); cv.paste(fr, (0, 0))
+            cv.paste(patch.crop((0, y0 - 2, SW, SH0 + EXT)), (0, y0 - 2), patch.crop((0, y0 - 2, SW, SH0 + EXT)))
+            self.frames.append(cv.crop((0, TOP, SW, TOP + self.PH_H - 14)))
         import random
         rnd = random.Random(5)
         self.parts = []
