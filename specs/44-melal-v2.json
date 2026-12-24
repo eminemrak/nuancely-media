@@ -30,8 +30,8 @@
  "reveal_at": 5.3,
  "panel_at": 6.0,
  "example_at": 6.8,
- "cta_at": 99,
- "quiz_end": 8.4,
+ "cta_at": 7.5,
+ "quiz_end": 9.0,
  "music_seed": 477,
  "promo": {
   "v2": true
@@ -40,8 +40,8 @@
   0.0,
   3.6,
   6.8,
-  8.9,
-  9.6,
+  8.2,
+  8.8,
   10.6,
   12.0,
   15.0
