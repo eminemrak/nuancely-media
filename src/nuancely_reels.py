@@ -490,21 +490,21 @@ class Promo2N:
         if lt >= self.T_CTA:
             pul = 1 + 0.045 * math.sin((lt - self.T_CTA) * 7)
             paste_scaled(im, lambda ld, lw, lh: pill(ld, lw / 2, 0, self.cta, font("Bold", 44), BROWN, CREAM, padx=50, pady=26),
-                         ease_back((lt - self.T_CTA) / 0.4) * pul, W / 2, 1305, (820, 120))
+                         ease_back((lt - self.T_CTA) / 0.4) * pul, W / 2, 1322, (820, 120))
         if lt >= self.T_STORE:
             paste_scaled(im, lambda ld, lw, lh: pill(ld, lw / 2, 0, self.store, font("Bold", 38), PEACH, BROWN, padx=46, pady=22),
-                         ease_back((lt - self.T_STORE) / 0.4), W / 2, 1385, (820, 100))
+                         ease_back((lt - self.T_STORE) / 0.4), W / 2, 1404, (820, 100))
         if lt >= self.T_BIO:
             bob = 9 * abs(math.sin((lt - self.T_BIO) * 5))
             q = ease_out((lt - self.T_BIO) / 0.3)
-            ctext(d, W / 2 + 22, 1432 - 0 * q, self.bio, font("Bold", 34), BROWN)
-            ax, ay = W / 2 - d.textlength(self.bio, font=font("Bold", 34)) / 2 - 20, 1452 - bob
+            ctext(d, W / 2 + 22, 1450, self.bio, font("Bold", 34), BROWN)
+            ax, ay = W / 2 - d.textlength(self.bio, font=font("Bold", 34)) / 2 - 20, 1470 - bob
             d.polygon([(ax - 16, ay + 8), (ax + 16, ay + 8), (ax, ay - 14)], fill=BROWN)
         # confetti bursts
         for st, a, v, col, r in self.parts:
             u = lt - st
             if 0 < u < 0.9:
-                cx = (W / 2 if st < 3.5 else W / 2) + math.cos(a) * v * u; cy = (1030 + [1.5, 2.2, 2.9, 3.9].index(st) * 0 if st < 3.5 else 1305) + math.sin(a) * v * u + 160 * u * u
+                cx = (W / 2 if st < 3.5 else W / 2) + math.cos(a) * v * u; cy = (1030 + [1.5, 2.2, 2.9, 3.9].index(st) * 0 if st < 3.5 else 1322) + math.sin(a) * v * u + 160 * u * u
                 rr = r * (1 - u / 0.9)
                 d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), fill=col)
         return im
