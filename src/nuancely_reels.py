@@ -405,12 +405,121 @@ class Promo:
                          ease_back((lt - 1.5) / 0.4), W / 2, 1610, (1040, 120))
         return im
 
+import math
+class Promo2N:
+    """Animated app promo: hook, floating phone, benefit cards, pulsing CTA, bouncing 'link in bio'."""
+    DUR = 8.4
+    PH_W, PH_H = 240, 492
+    CARDS = [(1.5, "Pratik: günde 10 saniye yeter"), (2.2, "Kolay: tek parmakla oyna"), (2.9, "İnternetsiz de çalışır")]
+    T_CTA, T_STORE, T_BIO = 3.9, 4.5, 5.1
+
+    def __init__(self, s):
+        self.hook = s.get("hook", "Kelime hazneni 10 saniyede genişlet")
+        self.cta = s.get("cta", "Her gün yeni bir kelime")
+        self.store = s.get("store", "App Store ve Google Play'den indir")
+        self.bio = s.get("bio", "Link bio'da")
+        n = int((self.DUR + 0.5) * FPS)
+        raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", str(s.get("src_start", 1.8)), "-stream_loop", "-1", "-i", s.get("src", DEFAULT_SRC),
+                              "-t", f"{n / FPS:.3f}", "-vf", f"fps={FPS},crop=884:1810:0:110,scale={self.PH_W - 14}:{self.PH_H - 14}",
+                              "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+        sz = (self.PH_W - 14) * (self.PH_H - 14) * 3
+        self.frames = [Image.frombuffer("RGB", (self.PH_W - 14, self.PH_H - 14), raw[i * sz:(i + 1) * sz]) for i in range(len(raw) // sz)]
+        import random
+        rnd = random.Random(5)
+        self.parts = []
+        for st in (1.5, 2.2, 2.9, 3.9):
+            for _ in range(9):
+                a = rnd.uniform(0, 6.283); v = rnd.uniform(120, 340)
+                self.parts.append((st, a, v, rnd.choice([PEACH, BROWN, (120, 140, 230)]), rnd.uniform(8, 16)))
+
+    def ticks(self):
+        return [(c[0], "key") for c in self.CARDS] + [(self.T_CTA, "chime"), (self.T_STORE, "key"), (self.T_BIO, "key")]
+
+    def phone(self, lt):
+        w, h = self.PH_W, self.PH_H
+        lay = Image.new("RGBA", (w + 40, h + 40), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        d.rounded_rectangle((20, 20, 20 + w, 20 + h), 40, fill=BROWN)
+        scr = self.frames[min(len(self.frames) - 1, int(lt * FPS))]
+        m = Image.new("L", scr.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, scr.width - 1, scr.height - 1), 32, fill=255)
+        lay.paste(scr, (27, 27), m)
+        return lay
+
+    def frame(self, lt):
+        im = Image.new("RGB", (W, H), CREAM); d = ImageDraw.Draw(im)
+        # hook words pop one by one
+        fh = font("Bold", 64); lines = wrap(d, self.hook, fh, 800); k = 0
+        for li, ln in enumerate(lines):
+            words = ln.split(); xs = d.textlength(ln, font=fh); x = W / 2 - xs / 2
+            for wd in words:
+                st = 0.1 + 0.18 * k; k += 1; ww = d.textlength(wd + " ", font=fh)
+                q = ease_back((lt - st) / 0.35)
+                if q > 0:
+                    def dw(ld, lw, lh, wd=wd): ld.text((10, 10), wd, font=fh, fill=BROWN)
+                    cw = int(d.textlength(wd, font=fh)) + 30
+                    paste_scaled(im, dw, q, x + (ww - d.textlength(" ", font=fh)) / 2, 285 + li * 78, (cw, 110))
+                x += ww
+        # floating phone
+        pq = ease_back((lt - 0.5) / 0.6)
+        if pq > 0:
+            lay = self.phone(lt)
+            ang = 3 * math.sin(lt * 2.2); bob = 9 * math.sin(lt * 2.6)
+            lay = lay.rotate(ang, resample=Image.BICUBIC, expand=True)
+            sc = 0.6 + 0.4 * pq
+            lay = lay.resize((int(lay.width * sc), int(lay.height * sc)), Image.LANCZOS)
+            im.paste(lay, (int(W / 2 - lay.width / 2), int(700 + bob - lay.height / 2)), lay)
+            # icon + name floating
+            ib = 8 * math.sin(lt * 3 + 1)
+            ic = app_icon(max(2, int(130 * min(1, pq))))
+            if ic.width > 4: im.paste(ic, (int(300 - ic.width / 2), int(560 + ib - ic.height / 2)), ic)
+            if lt > 0.9:
+                paste_scaled(im, lambda ld, lw, lh: pill(ld, lw / 2, 0, "Nuancely", font("Bold", 40), PEACH, BROWN, padx=34, pady=18),
+                             ease_back((lt - 0.9) / 0.35), 800, 840 + ib, (300, 90))
+        # benefit cards slide in
+        for i, (st, label) in enumerate(self.CARDS):
+            q = ease_out((lt - st) / 0.4)
+            if q <= 0: continue
+            def dc(ld, lw, lh, label=label):
+                f = font("Bold", 34)
+                ld.rounded_rectangle((0, 0, lw - 1, 74), 37, fill=WHITE, outline=BROWN, width=4)
+                check(ld, 40, 37, 22, GREEN)
+                ld.text((82, 14), label, font=f, fill=INK)
+            lay = Image.new("RGBA", (820, 76), (0, 0, 0, 0)); dc(ImageDraw.Draw(lay), 820, 76)
+            lay.putalpha(lay.getchannel("A").point(lambda a: int(a * q)))
+            im.paste(lay, (int(130 + (1 - q) * (-300 if i % 2 == 0 else 300)), 995 + i * 88), lay)
+        # CTA pulsing
+        if lt >= self.T_CTA:
+            pul = 1 + 0.045 * math.sin((lt - self.T_CTA) * 7)
+            paste_scaled(im, lambda ld, lw, lh: pill(ld, lw / 2, 0, self.cta, font("Bold", 44), BROWN, CREAM, padx=50, pady=26),
+                         ease_back((lt - self.T_CTA) / 0.4) * pul, W / 2, 1305, (820, 120))
+        if lt >= self.T_STORE:
+            paste_scaled(im, lambda ld, lw, lh: pill(ld, lw / 2, 0, self.store, font("Bold", 38), PEACH, BROWN, padx=46, pady=22),
+                         ease_back((lt - self.T_STORE) / 0.4), W / 2, 1385, (820, 100))
+        if lt >= self.T_BIO:
+            bob = 9 * abs(math.sin((lt - self.T_BIO) * 5))
+            q = ease_out((lt - self.T_BIO) / 0.3)
+            ctext(d, W / 2 + 22, 1432 - 0 * q, self.bio, font("Bold", 34), BROWN)
+            ax, ay = W / 2 - d.textlength(self.bio, font=font("Bold", 34)) / 2 - 20, 1452 - bob
+            d.polygon([(ax - 16, ay + 8), (ax + 16, ay + 8), (ax, ay - 14)], fill=BROWN)
+        # confetti bursts
+        for st, a, v, col, r in self.parts:
+            u = lt - st
+            if 0 < u < 0.9:
+                cx = (W / 2 if st < 3.5 else W / 2) + math.cos(a) * v * u; cy = (1030 + [1.5, 2.2, 2.9, 3.9].index(st) * 0 if st < 3.5 else 1305) + math.sin(a) * v * u + 160 * u * u
+                rr = r * (1 - u / 0.9)
+                d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), fill=col)
+        return im
+
+
+
 # ------------------------------------------------------------------- render
 def build(spec, out, stills=False):
     body = FORMATS[spec["format"]](spec)
-    promo = Promo(**spec.get("promo", {})) if spec.get("promo", True) is not False else None
+    ps = spec.get("promo", True)
+    v2 = isinstance(ps, dict) and ps.get("v2")
+    if v2: promo = Promo2N({k: v for k, v in ps.items() if k != "v2"})
+    else: promo = Promo(**ps) if ps is not False else None
     t_promo = body.END
-    dur = t_promo + (Promo.DUR if promo else 0.6)
+    dur = t_promo + (promo.DUR if promo else 0.6)
     LOOP, XF = 0.4, 0.3
 
     def bframe(t):
@@ -424,18 +533,25 @@ def build(spec, out, stills=False):
             return Image.blend(bframe(t), promo.frame(lt), ease_out(lt / XF))
         return promo.frame(lt)
 
+    def safe(im):
+        crop = im.crop((0, SRC_Y0, W, SRC_Y1))
+        crop = crop.resize((int(W * SAFE_S), int((SRC_Y1 - SRC_Y0) * SAFE_S)), Image.LANCZOS)
+        o = Image.new("RGB", (W, H), CREAM)
+        o.paste(crop, ((W - crop.width) // 2, DST_Y0))
+        return o
+
     # Instagram safe area: content crop (y 90..1730) is scaled to 0.75 and placed at y 250..1480, x 135..945
     SAFE_S, SRC_Y0, SRC_Y1, DST_Y0 = 0.75, 90, 1730, 250
 
     def frame(t):
-        im = raw_frame(t)
         if not spec.get("safe_area", True):
-            return im
-        crop = im.crop((0, SRC_Y0, W, SRC_Y1))
-        crop = crop.resize((int(W * SAFE_S), int((SRC_Y1 - SRC_Y0) * SAFE_S)), Image.LANCZOS)
-        out_im = Image.new("RGB", (W, H), CREAM)
-        out_im.paste(crop, ((W - crop.width) // 2, DST_Y0))
-        return out_im
+            return raw_frame(t)
+        if v2 and t >= t_promo:
+            lt = t - t_promo
+            if lt < XF:
+                return Image.blend(safe(bframe(t)), promo.frame(lt), ease_out(lt / XF))
+            return promo.frame(lt)
+        return safe(raw_frame(t))
 
     if stills:
         os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
@@ -462,7 +578,7 @@ def build(spec, out, stills=False):
     music = out + ".music.wav"
     subprocess.run([sys.executable, os.path.join(HERE, "music.py"), music, str(dur), str(spec.get("music_seed", 7))], check=True)
     terms = []
-    for at, kind in body.ticks():
+    for at, kind in list(body.ticks()) + ([(t + t_promo, k) for t, k in promo.ticks()] if hasattr(promo, 'ticks') else []):
         if kind == "tick":
             terms.append(f"0.5*sin(2*PI*1400*(t-{at}))*exp(-60*abs(t-{at}))*gte(t,{at})")
         elif kind == "key":

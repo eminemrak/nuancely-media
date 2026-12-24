@@ -1,0 +1,49 @@
+{
+ "format": "quiz",
+ "word": "melal",
+ "badge": "BİLDİĞİNİ SANIYOR MUSUN?",
+ "question": "sence ne demek?",
+ "comment_at": 0.15,
+ "count": 5,
+ "hint": "İpucu: içi sıkılan biri",
+ "hint_at": 3.0,
+ "options": [
+  [
+   "Üzüntülü bıkkınlık",
+   true
+  ],
+  [
+   "Neşeli bekleyiş",
+   false
+  ]
+ ],
+ "meaning_title": "melal = üzüntülü bıkkınlık",
+ "meaning_lines": [
+  "Üzüntü ve sıkıntıyla karışık",
+  "bir bezginlik hali."
+ ],
+ "contrast_lines": [
+  "Neşeli beklemekle",
+  "bir ilgisi yoktur."
+ ],
+ "example": "Yağmurlu günler ona melal veriyordu.",
+ "reveal_at": 5.3,
+ "panel_at": 6.0,
+ "example_at": 6.8,
+ "cta_at": 99,
+ "quiz_end": 8.4,
+ "music_seed": 477,
+ "promo": {
+  "v2": true
+ },
+ "still_times": [
+  0.0,
+  2.0,
+  3.6,
+  5.6,
+  7.4,
+  9.5,
+  11.0,
+  13.5
+ ]
+}

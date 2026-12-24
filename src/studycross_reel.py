@@ -297,7 +297,7 @@ class Promo2:
             def dc(ld, lw, lh, label=label):
                 f = font("Bold", 34)
                 ld.rounded_rectangle((0, 0, lw - 1, 74), 37, fill=WHITE, outline=NAVY, width=4)
-                ld.ellipse((18, 15, 62, 59), fill=GREEN); check(ld, 40, 37, 13, WHITE)
+                check(ld, 40, 37, 22, GREEN)
                 ld.text((82, 14), label, font=f, fill=INK)
             lay = Image.new("RGBA", (820, 76), (0, 0, 0, 0)); dc(ImageDraw.Draw(lay), 820, 76)
             lay.putalpha(lay.getchannel("A").point(lambda a: int(a * q)))
