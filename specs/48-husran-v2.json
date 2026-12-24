@@ -1,0 +1,47 @@
+{
+ "format": "quiz",
+ "badge": "GÜNÜN KELİME SORUSU",
+ "question": "sence ne demek?",
+ "comment_at": 0.15,
+ "count": 5,
+ "hint_at": 3.0,
+ "reveal_at": 5.3,
+ "panel_at": 6.0,
+ "example_at": 6.8,
+ "cta_at": 7.5,
+ "quiz_end": 9.0,
+ "promo": {
+  "v2": true
+ },
+ "still_times": [
+  0.0,
+  3.6,
+  6.8,
+  8.8,
+  10.6,
+  15.0
+ ],
+ "word": "hüsran",
+ "hint": "İpucu: boşa giden umutlar",
+ "options": [
+  [
+   "Büyük hayal kırıklığı",
+   true
+  ],
+  [
+   "Derin pişmanlık",
+   false
+  ]
+ ],
+ "meaning_title": "hüsran = büyük hayal kırıklığı",
+ "meaning_lines": [
+  "Beklenen şeyin gerçekleşmeyip",
+  "derin bir üzüntü yaşatması."
+ ],
+ "contrast_lines": [
+  "Pişmanlık ise yaptığına",
+  "üzülmektir."
+ ],
+ "example": "Sınav sonucu onun için tam bir hüsrandı.",
+ "music_seed": 521
+}

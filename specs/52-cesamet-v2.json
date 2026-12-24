@@ -1,0 +1,47 @@
+{
+ "format": "quiz",
+ "badge": "GÜNÜN KELİME SORUSU",
+ "question": "sence ne demek?",
+ "comment_at": 0.15,
+ "count": 5,
+ "hint_at": 3.0,
+ "reveal_at": 5.3,
+ "panel_at": 6.0,
+ "example_at": 6.8,
+ "cta_at": 7.5,
+ "quiz_end": 9.0,
+ "promo": {
+  "v2": true
+ },
+ "still_times": [
+  0.0,
+  3.6,
+  6.8,
+  8.8,
+  10.6,
+  15.0
+ ],
+ "word": "cesamet",
+ "hint": "İpucu: iri ve heybetli",
+ "options": [
+  [
+   "Büyüklük, iri yapılılık",
+   true
+  ],
+  [
+   "Cesaret ve atılganlık",
+   false
+  ]
+ ],
+ "meaning_title": "cesamet = büyüklük, iri yapı",
+ "meaning_lines": [
+  "Bir şeyin ya da kişinin",
+  "iri ve heybetli olması."
+ ],
+ "contrast_lines": [
+  "Cesaret ise",
+  "korkusuzluk demektir."
+ ],
+ "example": "Dağın cesameti herkesi şaşırttı.",
+ "music_seed": 549
+}

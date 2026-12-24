@@ -1,0 +1,47 @@
+{
+ "format": "quiz",
+ "badge": "GÜNÜN KELİME SORUSU",
+ "question": "sence ne demek?",
+ "comment_at": 0.15,
+ "count": 5,
+ "hint_at": 3.0,
+ "reveal_at": 5.3,
+ "panel_at": 6.0,
+ "example_at": 6.8,
+ "cta_at": 7.5,
+ "quiz_end": 9.0,
+ "promo": {
+  "v2": true
+ },
+ "still_times": [
+  0.0,
+  3.6,
+  6.8,
+  8.8,
+  10.6,
+  15.0
+ ],
+ "word": "dirayet",
+ "hint": "İpucu: zor işi başaran güç",
+ "options": [
+  [
+   "Temkinli davranma",
+   false
+  ],
+  [
+   "Güçlü karakter ve yeterlilik",
+   true
+  ]
+ ],
+ "meaning_title": "dirayet = karakter gücü",
+ "meaning_lines": [
+  "Zor durumlarda sağlam durup",
+  "işi başarabilme yeterliliği."
+ ],
+ "contrast_lines": [
+  "Temkinli davranmak",
+  "dirayet sayılmaz."
+ ],
+ "example": "Dirayetli yönetici krizi kolayca aştı.",
+ "music_seed": 507
+}

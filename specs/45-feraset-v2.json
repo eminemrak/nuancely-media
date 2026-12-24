@@ -1,0 +1,47 @@
+{
+ "format": "quiz",
+ "badge": "GÜNÜN KELİME SORUSU",
+ "question": "sence ne demek?",
+ "comment_at": 0.15,
+ "count": 5,
+ "hint_at": 3.0,
+ "reveal_at": 5.3,
+ "panel_at": 6.0,
+ "example_at": 6.8,
+ "cta_at": 7.5,
+ "quiz_end": 9.0,
+ "promo": {
+  "v2": true
+ },
+ "still_times": [
+  0.0,
+  3.6,
+  6.8,
+  8.8,
+  10.6,
+  15.0
+ ],
+ "word": "feraset",
+ "hint": "İpucu: bir bakışta anlamak",
+ "options": [
+  [
+   "Kavrayış ve sezgi gücü",
+   true
+  ],
+  [
+   "Çabuk karar verme",
+   false
+  ]
+ ],
+ "meaning_title": "feraset = kavrayış ve sezgi",
+ "meaning_lines": [
+  "Olayları çabuk kavrayıp",
+  "sezgiyle doğruyu bulma gücü."
+ ],
+ "contrast_lines": [
+  "Çabuk karar vermek",
+  "ferasetle aynı değildir."
+ ],
+ "example": "Ferasetiyle tehlikeyi önceden sezdi.",
+ "music_seed": 500
+}
